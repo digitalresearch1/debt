@@ -162,7 +162,7 @@ const WORKER = 'https://marketcall1.kayembakasongo.workers.dev';
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const transactionId = (
-  query.get('transaction_id') || query.get('RID') || ''
+  query.get('RID') || query.get('transaction_id') || ''
 ).trim();
 
 const questions = [
@@ -205,11 +205,13 @@ let busy = false;
 let submissionId = '';
 
 function screenOut() {
-  const url = new URL('https://spectrumsurveys.com/surveydone');
-  url.searchParams.set('st', '18');
-  if (transactionId) {
-    url.searchParams.set('transaction_id', transactionId);
+  if (!transactionId) {
+    say('Your participant ID is missing. Reopen your original invitation link.');
+    showOptions([]);
+    return;
   }
+  const url = new URL('https://samplicio.us/s/ClientCallBack.aspx?RIS=20');
+  url.searchParams.set('RID', transactionId);
   location.assign(url.href);
 }
 
@@ -263,7 +265,6 @@ function showQuestion() {
   showOptions(item.choices.map(choice => [
     choice,
     () => {
-      // Lock the buttons as soon as an answer is selected.
       showOptions([]);
       answers[item.key] = choice;
 

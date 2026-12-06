@@ -147,6 +147,7 @@
       <p id="submitStatus" role="status"></p>
     </div>
   </section>
+  <button id="exitSurvey" type="button" style="margin-top: 16px;">Exit survey</button>
 
   <p class="muted">
     Calling shares your caller information with the phone service and representative.
@@ -489,6 +490,7 @@ $('submit').addEventListener('click', async () => {
     }
 
     stage = 'complete';
+    $('exitSurvey').classList.add('hidden');
     $('feedbackPanel').classList.add('hidden');
     setProgress(100, 'Feedback submitted');
     say('Thank you. Your feedback was saved.');
@@ -502,6 +504,17 @@ $('submit').addEventListener('click', async () => {
   } finally {
     busy = false;
     $('submit').disabled = false;
+  }
+});
+
+$('exitSurvey').addEventListener('click', () => {
+  if (stage === 'complete') return;
+  if (window.confirm('Are you sure you want to exit this survey? Your participation will not be marked as complete.')) {
+    if (!transactionId) {
+      window.alert('You may close this page. Your participant ID is missing, so we cannot redirect you to your survey provider.');
+      return;
+    }
+    screenOut();
   }
 });
 

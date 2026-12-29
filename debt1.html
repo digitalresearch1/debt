@@ -1,416 +1,508 @@
-<!DOCTYPE HTML>
-<html lang="en" class="supernova">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1">
-  <meta name="HandheldFriendly" content="true">
-  <title>Debt Relief & Settlement Feasibility Study</title>
+<style>
+  #debt-offer {
+    --blue: #385a8c;
+    --ink: #28354a;
+    --muted: #586776;
+    --line: #e0e8f2;
+    background: #f8faff;
+    color: var(--ink);
+    font: 16px/1.55 Arial, sans-serif;
+  }
 
-  <!-- Fonts + Tailwind -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  #debt-offer * {
+    box-sizing: border-box;
+  }
 
-  <!-- OCR Engine -->
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  #debt-offer .wrap {
+    max-width: 1136px;
+    margin: auto;
+    padding: 0 24px;
+  }
 
-  <style>
-    body{font-family:'Inter',sans-serif;background:radial-gradient(circle at top,#1e293b 0,#020617 75%);min-height:100vh;}
-    .shell{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(15,23,42,.28);}
-    .card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;}
-    .btn{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;transition:.2s ease;}
-    .btn:hover{transform:translateY(-1px);box-shadow:0 16px 35px rgba(3,105,161,.35);}
-    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
-    .danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;transition:.2s ease;}
-    .danger:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(220,38,38,.35);}
-    .notice{border-radius:14px;border:1px solid;padding:12px 14px;}
-    .notice-amber{background:#fffbeb;border-color:#fde68a;color:#92400e;}
-    .progress-bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;}
-    .progress-bar>div{height:100%;width:0%;background:linear-gradient(135deg,#0284c7,#0369a1);transition:width .15s ease;}
-    .iframe-shell{border-radius:16px;overflow:hidden;border:1px solid #e5e7eb;background:#fff;height:70vh;min-height:550px;}
-    @media (min-width:768px){.iframe-shell{height:650px;min-height:650px;}}
-    .iframe-shell iframe{width:100%;height:100%;border:0;display:block;}
-    .hidden{display:none!important;}
-    .qwrap{max-width:720px;margin:0 auto;}
-    .qtext{font-size:1.05rem;color:#0f172a;font-weight:600;}
-    .opt{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid #e5e7eb;border-radius:14px;cursor:pointer;transition:.12s ease;}
-    .opt:hover{background:#f8fafc;}
-    .opt input{width:18px;height:18px;}
-  </style>
-</head>
+  #debt-offer .row,
+  #debt-offer .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
 
-<body class="p-4 md:p-8 flex items-center justify-center">
-<main class="shell w-full max-w-5xl p-4 md:p-8 lg:p-10">
+  #debt-offer .actions {
+    justify-content: flex-start;
+  }
 
-  <!-- TOP STRIP -->
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-    <div class="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-xs md:text-sm backdrop-blur">
-      <span>💳</span><span>National Debt Settlement Feasibility Study</span>
+  #debt-offer header,
+  #debt-offer .benefits,
+  #debt-offer footer {
+    background: white;
+    border-block: 1px solid var(--line);
+  }
+
+  #debt-offer header .row {
+    padding-block: 16px;
+  }
+
+  #debt-offer .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 42px;
+    align-items: center;
+    padding-block: 56px;
+  }
+
+  #debt-offer h1 {
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    margin: 12px 0 20px;
+    color: var(--ink);
+  }
+
+  #debt-offer h1 span,
+  #debt-offer .label {
+    color: var(--blue);
+  }
+
+  #debt-offer .label {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  #debt-offer p {
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  #debt-offer .intro {
+    font-size: 18px;
+  }
+
+  #debt-offer .note {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+
+  #debt-offer img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 16px 42px #28354a20;
+  }
+
+  #debt-offer button {
+    display: inline-block;
+    padding: 14px 20px;
+    border: 2px solid var(--blue);
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font: bold 16px/1.3 Arial, sans-serif;
+    cursor: pointer;
+    text-align: center;
+    white-space: normal;
+  }
+
+  #debt-offer .secondary {
+    background: white;
+    color: var(--blue);
+  }
+
+  #debt-offer button:hover {
+    filter: brightness(.93);
+  }
+
+  #debt-offer button:focus-visible {
+    outline: 3px solid #d99236;
+    outline-offset: 3px;
+  }
+
+  #debt-offer .benefits .wrap,
+  #debt-offer .bottom {
+    padding-block: 36px;
+  }
+
+  #debt-offer .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  #debt-offer article {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  #debt-offer h2,
+  #debt-offer h3 {
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  #debt-offer article p,
+  #debt-offer .bottom p {
+    margin: 0;
+  }
+
+  #debt-offer footer {
+    padding: 24px 0;
+    font-size: 13px;
+  }
+
+  #debt-offer summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  #debt-offer dialog {
+    color: var(--ink);
+    width: min(92vw, 540px);
+    max-height: 90vh;
+    border: none;
+    border-radius: 18px;
+    padding: 24px;
+    margin: auto;
+  }
+
+  #debt-offer dialog::backdrop {
+    background: #10232c99;
+  }
+
+  #debt-offer dialog h2 {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  #debt-offer progress {
+    width: 100%;
+    margin: 16px 0;
+    accent-color: var(--blue);
+  }
+
+  #debt-offer #debt-answers button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  #debt-offer [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    #debt-offer .hero,
+    #debt-offer .cards {
+      grid-template-columns: 1fr;
+    }
+
+    #debt-offer .hero {
+      padding-block: 28px;
+      gap: 20px;
+    }
+
+    #debt-offer .wrap {
+      padding-inline: 18px;
+    }
+
+    #debt-offer .actions button {
+      flex: 1 1 145px;
+    }
+
+    #debt-offer header button {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div id="debt-offer">
+
+  <header>
+    <div class="wrap row">
+      <strong>Debt Program Options</strong>
+      <button type="button" data-call>☎ Call Now</button>
     </div>
-    <div class="text-white/80 text-xs md:text-sm">
-      <span class="font-semibold text-white">Estimated:</span> 3–4 minutes
-    </div>
-  </div>
+  </header>
 
-  <!-- PROGRESS -->
-  <div class="mb-6">
-    <div class="flex items-center justify-between text-xs font-semibold text-white/80 mb-2">
-      <span id="progressLabel">1 / 13</span>
-      <span id="progressHint">Qualification</span>
-    </div>
-    <div class="progress-bar"><div id="progressFill"></div></div>
-  </div>
+  <section class="wrap hero">
+    <div>
+      <div class="label">DEBT SETTLEMENT</div>
 
-  <!-- PAGE 1: Debt Amount ($20k Minimum Filter) -->
-  <section id="p1" class="card p-5 md:p-7 qwrap">
-    <div class="qtext">How much total unsecured debt do you currently have? (Credit cards, personal loans, medical bills)</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q1" value="under_10k"><span>Under $10,000</span></label>
-      <label class="opt"><input type="radio" name="q1" value="10k_19k"><span>$10,000 – $19,999</span></label>
-      <label class="opt"><input type="radio" name="q1" value="20k_30k"><span>$20,000 – $30,000</span></label>
-      <label class="opt"><input type="radio" name="q1" value="30k_50k"><span>$30,001 – $50,000</span></label>
-      <label class="opt"><input type="radio" name="q1" value="over_50k"><span>More than $50,000</span></label>
-    </div>
-    <button id="p1Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
+      <h1>
+        Take a closer look at your debt options.
+        <span>Start with a conversation.</span>
+      </h1>
 
-  <!-- PAGE 2: Types of Debt -->
-  <section id="p2" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">What is the primary type of debt you are seeking assistance with?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q2" value="credit_cards"><span>Credit Cards</span></label>
-      <label class="opt"><input type="radio" name="q2" value="personal_loans"><span>Unsecured Personal Loans</span></label>
-      <label class="opt"><input type="radio" name="q2" value="medical"><span>Medical Bills</span></label>
-      <label class="opt"><input type="radio" name="q2" value="tax_student"><span>Tax Debt or Student Loans</span></label>
-    </div>
-    <button id="p2Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
+      <p class="intro">
+        Have $10,000 or more in credit card or eligible unsecured debt?
+        Discuss whether a debt settlement program may be right for your situation.
+      </p>
 
-  <!-- PAGE 3: Payment Status -->
-  <section id="p3" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">Are you currently behind or struggling to make minimum monthly payments on your accounts?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q3" value="behind"><span>Yes, behind on payments</span></label>
-      <label class="opt"><input type="radio" name="q3" value="struggling"><span>Current, but barely making minimums</span></label>
-      <label class="opt"><input type="radio" name="q3" value="comfortable"><span>Current and comfortable with payments</span></label>
-    </div>
-    <button id="p3Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
+      <div class="actions">
+        <button type="button" data-call>☎ Call Now</button>
 
-  <!-- PAGE 4: Employment Status -->
-  <section id="p4" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">What is your current employment or income status?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q4" value="full_time"><span>Employed Full-Time</span></label>
-      <label class="opt"><input type="radio" name="q4" value="part_time"><span>Employed Part-Time / Self-Employed</span></label>
-      <label class="opt"><input type="radio" name="q4" value="fixed_income"><span>Retired / Fixed Income</span></label>
-      <label class="opt"><input type="radio" name="q4" value="unemployed"><span>Unemployed</span></label>
-    </div>
-    <button id="p4Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 5: Active Program Screening -->
-  <section id="p5" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">Are you currently enrolled in an active Debt Settlement or Bankruptcy program?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q5" value="no"><span>No, I am not currently enrolled</span></label>
-      <label class="opt"><input type="radio" name="q5" value="yes"><span>Yes, I am actively in a program</span></label>
-    </div>
-    <button id="p5Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 6: Hardship Reason -->
-  <section id="p6" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">What is the main financial hardship contributing to your debt?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q6" value="inflation"><span>Increased cost of living / Inflation</span></label>
-      <label class="opt"><input type="radio" name="q6" value="medical_emergency"><span>Medical expenses / Emergency</span></label>
-      <label class="opt"><input type="radio" name="q6" value="income_reduction"><span>Reduced income or job disruption</span></label>
-      <label class="opt"><input type="radio" name="q6" value="divorce_family"><span>Divorce or family changes</span></label>
-    </div>
-    <button id="p6Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 7: Age Eligibility -->
-  <section id="p7" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">What is your age range?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q7" value="under_18"><span>Under 18</span></label>
-      <label class="opt"><input type="radio" name="q7" value="18_24"><span>18–24</span></label>
-      <label class="opt"><input type="radio" name="q7" value="25_44"><span>25–44</span></label>
-      <label class="opt"><input type="radio" name="q7" value="45_64"><span>45–64</span></label>
-      <label class="opt"><input type="radio" name="q7" value="65_plus"><span>65+</span></label>
-    </div>
-    <button id="p7Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 8: Goal Preference -->
-  <section id="p8" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">What is your primary goal regarding your current balances?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q8" value="reduce_principal"><span>Reduce total debt principal through settlement</span></label>
-      <label class="opt"><input type="radio" name="q8" value="lower_monthly"><span>Lower my total monthly payment</span></label>
-      <label class="opt"><input type="radio" name="q8" value="consolidation"><span>Consolidate multiple payments into one</span></label>
-    </div>
-    <button id="p8Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 9: Urgency Check (HARD RULE: MUST BE ASAP) -->
-  <section id="p9" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">How soon would you like to start resolving your outstanding debts?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q9" value="asap"><span>Immediately (Within 1–7 days)</span></label>
-      <label class="opt"><input type="radio" name="q9" value="1_3_months"><span>Within 1 to 3 months</span></label>
-      <label class="opt"><input type="radio" name="q9" value="researching"><span>Just collecting research</span></label>
-    </div>
-    <button id="p9Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 10: Decision Intent -->
-  <section id="p10" class="card p-5 md:p-7 qwrap hidden">
-    <div class="qtext">If a licensed debt specialist can negotiate down your total balances, how ready are you to review a savings plan?</div>
-    <div class="mt-4 space-y-3">
-      <label class="opt"><input type="radio" name="q10" value="very_ready"><span>Very ready — I want to review options now</span></label>
-      <label class="opt"><input type="radio" name="q10" value="somewhat_ready"><span>Somewhat ready — I need details first</span></label>
-      <label class="opt"><input type="radio" name="q10" value="not_ready"><span>Not ready / Just looking</span></label>
-    </div>
-    <button id="p10Next" class="btn mt-5 px-5 py-3 rounded-xl font-semibold w-full" disabled>Continue</button>
-  </section>
-
-  <!-- PAGE 11: Embedded CuraDebt Website IFRAME -->
-  <section id="p11" class="card p-5 md:p-7 hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="text-slate-900 text-lg md:text-xl font-semibold">Complete CuraDebt Verification</div>
-      <button id="p11ExitTop" class="danger px-4 py-2 rounded-xl font-semibold text-sm">Exit</button>
-    </div>
-
-    <div class="notice notice-amber mb-4">
-      <div class="font-bold text-amber-900 flex items-center gap-2">
-        <span>📸</span><span>Completion Requirement:</span>
+        <button type="button" class="secondary" data-options>
+          See Your Options ›
+        </button>
       </div>
-      <p class="text-sm mt-1 text-amber-800">
-        Please complete your submission on <strong>CuraDebt</strong> in the window below. Once finished, <strong>take a screenshot of the CuraDebt Thank You / Confirmation screen</strong> and click Continue below to upload it for study credit.
+
+      <p class="note">
+        For U.S. consumers who are current on payments, have an income source
+        and can afford at least $250 per month toward a program.
       </p>
     </div>
 
-    <!-- EMBEDDED CURADEBT SPINWHEEL IFRAME -->
-    <div class="iframe-shell">
-      <iframe src="https://lp.curadebt.com/spinwheel-verify/?utm_source=KABC8" loading="lazy"></iframe>
-    </div>
-
-    <div class="mt-5 flex flex-wrap gap-3">
-      <button id="p11Next" class="btn px-5 py-3 rounded-xl font-semibold w-full md:w-auto">I've Completed the Form (Upload Screenshot Next)</button>
-      <button id="p11Exit" class="danger px-5 py-3 rounded-xl font-semibold w-full md:w-auto">Exit</button>
-    </div>
+    <img
+      id="debt-photo"
+      alt="Woman reviewing household expenses at her kitchen table"
+      hidden
+    >
   </section>
 
-  <!-- PAGE 12: CuraDebt Thank You Screen Screenshot OCR Verification -->
-  <section id="p12" class="card p-5 md:p-7 hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="text-slate-900 text-lg md:text-xl font-semibold">Verify CuraDebt Submission</div>
-      <button id="p12ExitTop" class="danger px-4 py-2 rounded-xl font-semibold text-sm">Exit</button>
-    </div>
+  <section class="benefits">
+    <div class="wrap">
+      <h2>What you can discuss</h2>
 
-    <div class="notice notice-amber mb-5">
-      <div class="font-semibold">Screenshot Instructions:</div>
-      <ol class="list-decimal list-inside text-sm mt-1 space-y-1">
-        <li>Upload a clear screenshot of the <strong>CuraDebt Thank You / Confirmation page</strong>.</li>
-        <li>The image must clearly display the CuraDebt confirmation message.</li>
-        <li>Click <strong>Verify Screenshot</strong> below to validate your submission.</li>
-      </ol>
-    </div>
+      <div class="cards">
+        <article>
+          <h3>Review your debt</h3>
+          <p>Discuss qualifying unsecured balances with a specialist.</p>
+        </article>
 
-    <!-- OCR Upload Panel -->
-    <div class="border border-slate-200 rounded-2xl p-4 bg-white">
-      <div class="font-semibold text-slate-900">Upload CuraDebt Confirmation Screenshot</div>
-      <input id="proofFile" type="file" accept="image/*" class="mt-3 block w-full text-sm text-slate-700 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100" />
-      
-      <button id="btnRunOCR" class="btn w-full px-4 py-3 rounded-xl font-semibold mt-4" disabled>Verify Screenshot</button>
-      
-      <div class="mt-3">
-        <div class="progress-bar"><div id="ocrProgressFill"></div></div>
-        <p id="ocrStatus" class="mt-2 text-xs md:text-sm font-semibold text-slate-600">Upload a screenshot to begin analysis.</p>
+        <article>
+          <h3>Review your budget</h3>
+          <p>Consider your ability to make monthly program payments.</p>
+        </article>
+
+        <article>
+          <h3>Understand next steps</h3>
+          <p>Ask about costs, conditions and risks before enrolling.</p>
+        </article>
       </div>
     </div>
-
-    <div class="mt-5 flex flex-wrap gap-3">
-      <button id="p12Next" class="btn px-5 py-3 rounded-xl font-semibold w-full md:w-auto" disabled>Continue</button>
-      <button id="p12Exit" class="danger px-5 py-3 rounded-xl font-semibold w-full md:w-auto">Cancel</button>
-    </div>
   </section>
 
-  <!-- PAGE 13: Final Confirmation & PureSpectrum Redirect -->
-  <section id="p13" class="card p-5 md:p-7 hidden">
-    <div class="text-slate-900 text-lg md:text-xl font-semibold text-center">Record Your Participation</div>
-    <p class="text-slate-600 text-sm text-center mt-1">Enter your email address to record your research completion.</p>
-
-    <div class="mt-5 max-w-lg mx-auto">
-      <form id="emailConfirmForm" class="space-y-4">
-        <div class="text-left">
-          <label class="block font-bold text-sm text-slate-800 mb-1" for="userEmail">Email Address</label>
-          <input class="w-full p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none" 
-                 type="email" id="userEmail" placeholder="you@example.com" required />
-        </div>
-
-        <div class="text-left">
-          <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
-            <input type="checkbox" id="optInCheck" class="mt-1 w-4 h-4 rounded" required />
-            <span>I agree to receive study follow-ups and survey confirmations.</span>
-          </label>
-        </div>
-
-        <button id="submitEmailBtn" type="submit" class="btn w-full py-3 rounded-full font-bold">
-          Submit & Finish
-        </button>
-      </form>
+  <section class="wrap row bottom">
+    <div>
+      <h2>Ready to explore your options?</h2>
+      <p>Answer a few questions or call to speak with a specialist.</p>
     </div>
 
-    <div class="mt-6 flex flex-wrap justify-center gap-3">
-      <button id="finishBtn" class="btn px-6 py-3 rounded-xl font-semibold w-full md:w-auto" disabled>Finish & Redirect</button>
-      <button id="p13Exit" class="danger px-6 py-3 rounded-xl font-semibold w-full md:w-auto">Exit</button>
-    </div>
+    <button type="button" data-options>See Your Options ›</button>
   </section>
 
-</main>
+  <footer>
+    <div class="wrap">
+      <p>
+        This is an independent referral page, not a lender. Costs, program
+        availability and results vary. Debt settlement can involve fees and
+        negatively affect your credit. No specific outcome is guaranteed.
+      </p>
+
+      <details>
+        <summary>Privacy &amp; referral information</summary>
+        <p>
+          This page does not store or transmit your screening answers.
+          If you call, your phone provider and the receiving business may
+          process your phone number and call information.
+        </p>
+      </details>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="debt-title">
+    <div class="row">
+      <strong id="debt-step"></strong>
+      <button type="button" class="secondary" data-close>Close ×</button>
+    </div>
+
+    <progress aria-label="Questionnaire progress"></progress>
+
+    <h2 id="debt-title" tabindex="-1"></h2>
+    <p id="debt-message" hidden></p>
+    <div id="debt-answers"></div>
+
+    <p class="note">This page does not save or send your answers.</p>
+  </dialog>
+
+</div>
 
 <script>
-  // PureSpectrum Tracking & Redirect URLs
-  const params = new URLSearchParams(window.location.search);
-  const transactionId = params.get('transaction_id') || params.get('RID') || ('tx_' + Date.now());
-  const completionUrl  = 'https://spectrumsurveys.com/surveydone?st=21&transaction_id=' + encodeURIComponent(transactionId);
-  const terminationUrl = 'https://spectrumsurveys.com/surveydone?st=18&transaction_id=' + encodeURIComponent(transactionId);
+  (() => {
+    // REPLACE THESE TWO VALUES BEFORE PUBLISHING
+    const PHONE_NUMBER = 'REPLACE_WITH_TRACKING_NUMBER';
+    const PHOTO_URL = 'REPLACE_WITH_PHOTO_URL';
 
-  function disqualifyNow() { window.location.href = terminationUrl; }
+    const page = document.getElementById('debt-offer');
+    const photo = page.querySelector('#debt-photo');
+    const dialog = page.querySelector('dialog');
+    const title = page.querySelector('#debt-title');
+    const label = page.querySelector('#debt-step');
+    const progress = page.querySelector('progress');
+    const message = page.querySelector('#debt-message');
+    const answers = page.querySelector('#debt-answers');
 
-  // Navigation Logic (13 total pages)
-  const pages = [...Array(13)].map((_, i) => 'p' + (i + 1));
-  let currentPageIdx = 0;
+    // Display the photo
+    if (PHOTO_URL.startsWith('https://') || PHOTO_URL.startsWith('data:image/')) {
+      photo.src = PHOTO_URL;
+      photo.hidden = false;
+    }
 
-  function showPage(i) {
-    currentPageIdx = i;
-    pages.forEach((id, n) => document.getElementById(id)?.classList.toggle('hidden', n !== i));
-    document.getElementById('progressFill').style.width = Math.round((i + 1) / pages.length * 100) + '%';
-    document.getElementById('progressLabel').textContent = (i + 1) + ' / ' + pages.length;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+    // Direct call
+    function callNow() {
+      const number = PHONE_NUMBER.replace(/[\s().-]/g, '');
 
-  function enableRadioBinding(qName, btnId) {
-    document.querySelectorAll(`input[name="${qName}"]`).forEach(radio => {
-      radio.addEventListener('change', () => {
-        const btn = document.getElementById(btnId);
-        if (btn) btn.disabled = false;
-      });
-    });
-  }
-
-  // Bind enable logic for all 10 questions
-  for (let i = 1; i <= 10; i++) {
-    enableRadioBinding('q' + i, 'p' + i + 'Next');
-  }
-
-  // Question Qualification Logic ($20k+ requirement on Q1 & ASAP requirement on Q9)
-  document.getElementById('p1Next').onclick = () => { 
-    let v = document.querySelector('[name=q1]:checked')?.value;
-    if (v === 'under_10k' || v === '10k_19k') return disqualifyNow(); 
-    showPage(1); 
-  };
-  document.getElementById('p2Next').onclick = () => { if (document.querySelector('[name=q2]:checked')?.value === 'tax_student') return disqualifyNow(); showPage(2); };
-  document.getElementById('p3Next').onclick = () => { if (document.querySelector('[name=q3]:checked')?.value === 'comfortable') return disqualifyNow(); showPage(3); };
-  document.getElementById('p4Next').onclick = () => { if (document.querySelector('[name=q4]:checked')?.value === 'unemployed') return disqualifyNow(); showPage(4); };
-  document.getElementById('p5Next').onclick = () => { if (document.querySelector('[name=q5]:checked')?.value === 'yes') return disqualifyNow(); showPage(5); };
-  document.getElementById('p6Next').onclick = () => showPage(6);
-  document.getElementById('p7Next').onclick = () => { if (document.querySelector('[name=q7]:checked')?.value === 'under_18') return disqualifyNow(); showPage(7); };
-  document.getElementById('p8Next').onclick = () => showPage(8);
-  
-  // HARD RULE: Disqualify anyone who does NOT pick "asap"
-  document.getElementById('p9Next').onclick = () => { 
-    let v = document.querySelector('[name=q9]:checked')?.value;
-    if (v !== 'asap') return disqualifyNow(); 
-    showPage(9); 
-  };
-  
-  document.getElementById('p10Next').onclick = () => { if (document.querySelector('[name=q10]:checked')?.value === 'not_ready') return disqualifyNow(); showPage(10); };
-
-  // Page 11 (Iframe) Controls
-  document.getElementById('p11Next').onclick = () => showPage(11);
-  document.getElementById('p11ExitTop').onclick = disqualifyNow;
-  document.getElementById('p11Exit').onclick = disqualifyNow;
-
-  // Page 12: OCR Logic for CuraDebt "Thank You" Page Screenshot
-  const proofFile = document.getElementById('proofFile');
-  const btnRunOCR = document.getElementById('btnRunOCR');
-  const ocrStatus = document.getElementById('ocrStatus');
-  const ocrProgressFill = document.getElementById('ocrProgressFill');
-  const p12Next = document.getElementById('p12Next');
-
-  proofFile.onchange = () => {
-    btnRunOCR.disabled = !proofFile.files[0];
-    p12Next.disabled = true;
-    ocrStatus.className = 'mt-2 text-xs md:text-sm font-semibold text-slate-600';
-    ocrStatus.textContent = proofFile.files[0] ? 'Ready to analyze screenshot.' : 'Upload a screenshot to begin analysis.';
-  };
-
-  btnRunOCR.onclick = async () => {
-    if (!proofFile.files[0]) return;
-    btnRunOCR.disabled = true;
-    p12Next.disabled = true;
-    ocrStatus.className = 'mt-2 text-xs md:text-sm font-semibold text-slate-600';
-    ocrStatus.textContent = 'Analyzing CuraDebt confirmation screenshot...';
-    ocrProgressFill.style.width = '20%';
-
-    try {
-      const worker = await Tesseract.createWorker('eng');
-      const { data: { text } } = await worker.recognize(proofFile.files[0]);
-      await worker.terminate();
-
-      const rawText = text.toLowerCase();
-      ocrProgressFill.style.width = '100%';
-
-      // Keywords indicative of CuraDebt's completion/thank-you page
-      const keywords = ['curadebt', 'thank', 'thanks', 'submitted', 'received', 'confirmed', 'congratulations', 'qualified', 'spin'];
-      const hasMatch = keywords.some(word => rawText.includes(word));
-
-      if (hasMatch) {
-        ocrStatus.className = 'mt-2 text-xs md:text-sm font-semibold text-emerald-600';
-        ocrStatus.textContent = '✅ CuraDebt Confirmation Verified! Click Continue below to finalize.';
-        p12Next.disabled = false;
-      } else {
-        ocrStatus.className = 'mt-2 text-xs md:text-sm font-semibold text-red-600';
-        ocrStatus.textContent = '❌ Verification Failed: Could not detect CuraDebt confirmation text in the image. Please upload a clearer screenshot of the Thank You screen.';
+      if (!/^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(number)) {
+        alert('Please configure the campaign phone number first.');
+        return;
       }
-    } catch (err) {
-      console.error(err);
-      ocrStatus.className = 'mt-2 text-xs md:text-sm font-semibold text-amber-600';
-      ocrStatus.textContent = 'An error occurred during analysis. Please try uploading your screenshot again.';
-    } finally {
-      btnRunOCR.disabled = false;
+
+      window.location.href = 'tel:' + number;
     }
-  };
 
-  p12Next.onclick = () => showPage(12);
-  document.getElementById('p12ExitTop').onclick = disqualifyNow;
-  document.getElementById('p12Exit').onclick = disqualifyNow;
+    // Screening questions
+    // "pass" is the position of the qualifying answer, starting at 0.
+    const yesNo = ['Yes', 'No'];
 
-  // Page 13: Email Form & Final Redirect to PureSpectrum
-  const emailConfirmForm = document.getElementById('emailConfirmForm');
-  const finishBtn = document.getElementById('finishBtn');
+    const questions = [
+      {
+        text: 'Do you currently live in the United States?',
+        choices: yesNo,
+        pass: 0
+      },
+      {
+        text: 'Are you interested in a debt settlement program?',
+        choices: yesNo,
+        pass: 0
+      },
+      {
+        text: 'How much eligible credit card or other unsecured debt do you have?',
+        choices: ['Less than $10,000', '$10,000 or more'],
+        pass: 1
+      },
+      {
+        text: 'Which types of debt are you seeking help with?',
+        choices: [
+          'Credit cards or qualifying unsecured loans',
+          'Federal debt, student loans, business debt, auto loans, taxes, tribal loans or payday loans',
+          'A combination of qualifying and excluded debt'
+        ],
+        pass: 0
+      },
+      {
+        text: 'Are you currently up to date on your debt payments?',
+        choices: yesNo,
+        pass: 0
+      },
+      {
+        text: 'Are you employed or do you have a current source of income?',
+        choices: yesNo,
+        pass: 0
+      },
+      {
+        text: 'Can you afford at least $250 per month toward a debt settlement program?',
+        choices: yesNo,
+        pass: 0
+      }
+    ];
 
-  emailConfirmForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const userEmail = document.getElementById('userEmail')?.value.trim();
-    const optInCheck = document.getElementById('optInCheck')?.checked;
+    let step = 0;
+    progress.max = questions.length;
 
-    if (userEmail && optInCheck) {
-      document.getElementById('submitEmailBtn').textContent = 'Submitted ✓';
-      document.getElementById('submitEmailBtn').disabled = true;
-      finishBtn.disabled = false;
+    function addButton(text, action, primary = false) {
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.textContent = text;
+
+      if (!primary) {
+        button.className = 'secondary';
+      }
+
+      button.onclick = action;
+      answers.append(button);
     }
-  });
 
-  document.getElementById('p13Exit').onclick = disqualifyNow;
-  finishBtn.onclick = () => { window.location.href = completionUrl; };
+    // Show one question at a time
+    function showQuestion() {
+      answers.replaceChildren();
+      message.hidden = true;
 
-  // Initialize Page 1
-  showPage(0);
+      label.textContent =
+        'Question ' + (step + 1) + ' of ' + questions.length;
+
+      progress.value = step + 1;
+
+      const item = questions[step];
+      title.textContent = item.text;
+
+      item.choices.forEach((choice, index) => {
+        addButton(choice, () => {
+          if (index !== item.pass) {
+            showResult(false);
+          } else if (step === questions.length - 1) {
+            showResult(true);
+          } else {
+            step++;
+            showQuestion();
+          }
+        });
+      });
+
+      if (step > 0) {
+        addButton('Back', () => {
+          step--;
+          showQuestion();
+        });
+      }
+
+      title.focus();
+    }
+
+    // Show the screening result
+    function showResult(matches) {
+      answers.replaceChildren();
+      label.textContent = 'Referral check';
+      message.hidden = false;
+
+      if (matches) {
+        title.textContent = 'You may meet the initial offer criteria.';
+
+        message.textContent =
+          'Speak with a specialist to confirm eligibility and discuss available options.';
+
+        addButton('☎ Call Now', callNow, true);
+      } else {
+        title.textContent = 'This referral may not match your answers.';
+
+        message.textContent =
+          'This check is not a final eligibility determination.';
+
+        addButton('Review my answer', showQuestion);
+      }
+
+      addButton('Return to page', () => dialog.close());
+      title.focus();
+    }
+
+    // Connect the direct call buttons
+    page.querySelectorAll('[data-call]').forEach(button => {
+      button.onclick = callNow;
+    });
+
+    // Open the questionnaire
+    page.querySelectorAll('[data-options]').forEach(button => {
+      button.onclick = () => {
+        step = 0;
+        dialog.showModal();
+        showQuestion();
+      };
+    });
+
+    // Close the questionnaire
+    page.querySelector('[data-close]').onclick = () => dialog.close();
+  })();
 </script>
-</body>
-</html>

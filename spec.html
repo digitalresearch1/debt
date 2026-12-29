@@ -1,686 +1,471 @@
-<!DOCTYPE HTML>
-<html lang="en" class="supernova">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1">
-  <meta name="HandheldFriendly" content="true">
-  <title>Financial Wellness Research Study</title>
+<style>
+  #health-offer {
+    --blue: #176ba0;
+    --ink: #132f46;
+    --muted: #516579;
+    --line: #dce7ef;
+    font: 16px/1.55 Arial, sans-serif;
+    color: var(--ink);
+    background: #f5f9fc;
+  }
 
-  <!-- Fonts + Tailwind -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  #health-offer * {
+    box-sizing: border-box;
+  }
 
-  <!-- Brevo base styles (from Simple HTML embed) -->
-  <style>
-    @font-face {
-      font-display: block;
-      font-family: Roboto;
-      src: url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/7529907e9eaf8ebb5220c5f9850e3811.woff2) format("woff2"),
-           url(https://assets.brevo.com/font/Roboto/Latin/normal/normal/25c678feafdc175a70922a116c9be3e7.woff) format("woff");
+  #health-offer .wrap {
+    max-width: 1136px;
+    margin: auto;
+    padding: 0 24px;
+  }
+
+  #health-offer .row,
+  #health-offer .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  #health-offer .actions {
+    justify-content: flex-start;
+  }
+
+  #health-offer header,
+  #health-offer footer,
+  #health-offer .benefits {
+    background: white;
+    border-block: 1px solid var(--line);
+  }
+
+  #health-offer header .row {
+    padding-block: 16px;
+  }
+
+  #health-offer .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 42px;
+    align-items: center;
+    padding-block: 56px;
+  }
+
+  #health-offer h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    color: var(--ink);
+  }
+
+  #health-offer h1 span,
+  #health-offer .label {
+    color: var(--blue);
+  }
+
+  #health-offer .label {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  #health-offer p {
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  #health-offer .intro {
+    font-size: 18px;
+  }
+
+  #health-offer .note {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+
+  #health-offer img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 16px 42px #132f4620;
+  }
+
+  #health-offer button,
+  #health-offer .cta {
+    display: inline-block;
+    padding: 14px 20px;
+    border: 2px solid var(--blue);
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font: bold 16px/1.3 Arial, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  #health-offer .secondary {
+    background: white;
+    color: var(--blue);
+  }
+
+  #health-offer button:hover,
+  #health-offer .cta:hover {
+    filter: brightness(.92);
+  }
+
+  #health-offer button:focus-visible,
+  #health-offer a:focus-visible {
+    outline: 3px solid #d99236;
+    outline-offset: 3px;
+  }
+
+  #health-offer .benefits .wrap,
+  #health-offer .bottom {
+    padding-block: 36px;
+  }
+
+  #health-offer .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  #health-offer article {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  #health-offer h2,
+  #health-offer h3 {
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  #health-offer article p,
+  #health-offer .bottom p {
+    margin: 0;
+  }
+
+  #health-offer footer {
+    padding: 24px 0;
+    font-size: 13px;
+  }
+
+  #health-offer summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  #health-offer dialog {
+    color: var(--ink);
+    width: min(92vw, 520px);
+    border: none;
+    border-radius: 18px;
+    padding: 24px;
+    margin: auto;
+    max-height: 90vh;
+  }
+
+  #health-offer dialog::backdrop {
+    background: #10232c99;
+  }
+
+  #health-offer dialog .row {
+    margin-bottom: 18px;
+  }
+
+  #health-offer dialog h2 {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  #health-offer #answers > * {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  #health-offer [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    #health-offer .hero,
+    #health-offer .cards {
+      grid-template-columns: 1fr;
     }
 
-    @font-face {
-      font-display: fallback;
-      font-family: Roboto;
-      font-weight: 600;
-      src: url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/6e9caeeafb1f3491be3e32744bc30440.woff2) format("woff2"),
-           url(https://assets.brevo.com/font/Roboto/Latin/medium/normal/71501f0d8d5aa95960f6475d5487d4c2.woff) format("woff");
+    #health-offer .hero {
+      padding-block: 28px;
+      gap: 20px;
     }
 
-    @font-face {
-      font-display: fallback;
-      font-family: Roboto;
-      font-weight: 700;
-      src: url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/3ef7cf158f310cf752d5ad08cd0e7e60.woff2) format("woff2"),
-           url(https://assets.brevo.com/font/Roboto/Latin/bold/normal/ece3a1d82f18b60bcce0211725c476aa.woff) format("woff");
+    #health-offer .wrap {
+      padding-inline: 18px;
     }
 
-    #sib-container input::placeholder {
-      text-align: left;
-      font-family: Helvetica, sans-serif;
-      color: #c0ccda;
+    #health-offer .actions > * {
+      flex: 1 1 145px;
     }
 
-    #sib-container a {
-      text-decoration: underline;
-      color: #2BB2FC;
+    #health-offer header button {
+      padding: 10px 12px;
+      font-size: 14px;
     }
+  }
+</style>
 
-    body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+<div id="health-offer">
 
-    .action-btn { transition: background-color 0.3s, transform 0.2s; cursor: pointer; }
-    .action-btn:hover:not(.disabled-btn) { transform: translateY(-2px); }
+  <header>
+    <div class="wrap row">
+      <strong>Health Coverage Options</strong>
+      <button type="button" data-call>☎ Call Now</button>
+    </div>
+  </header>
 
-    .chat-bubble {
-      max-width: 80%;
-      border-radius: 1rem;
-      padding: 0.75rem 1rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.9rem;
-    }
-    .chat-bot  { background-color: #eef2ff; color: #111827; align-self: flex-start; }
-    .chat-user { background-color: #4f46e5; color: white; align-self: flex-end; }
+  <section class="wrap hero">
+    <div>
+      <div class="label">INDIVIDUAL &amp; FAMILY COVERAGE</div>
 
-    .disabled-btn { opacity: 0.5; pointer-events: none; cursor: not-allowed; }
+      <h1>
+        Find health insurance options
+        <span>that fit your needs.</span>
+      </h1>
 
-    .chat-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
+      <p class="intro">
+        Speak with a health insurance agent about individual and family coverage.
+        Ask about plan options, monthly premiums and eligibility.
+      </p>
 
-    .video-wrapper {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      box-shadow: 0 20px 40px rgba(15,23,42,0.35);
-      border-radius: 0.75rem;
-      overflow: hidden;
-      background: #000;
-    }
-    .video-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: 0;
-    }
+      <div class="actions">
+        <button type="button" data-call>☎ Call Now</button>
 
-    @media (max-width: 768px) {
-      .video-wrapper { height: 220px; }
-    }
-    @media (min-width: 769px) {
-      .video-wrapper { height: 480px; }
-    }
+        <button type="button" class="secondary" data-options>
+          See Your Options ›
+        </button>
+      </div>
 
-    .fade-out {
-      animation: fadeOutUp 0.35s forwards ease-out;
-    }
-    @keyframes fadeOutUp {
-      0%   { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-6px); }
-    }
-  </style>
+      <p class="note">
+        This referral is for U.S. residents ages 20–64 who speak English and
+        have annual income of $50,000 or more. Additional screening criteria apply.
+      </p>
+    </div>
 
-  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-</head>
-<body class="bg-gray-100 min-h-screen">
+    <img id="family-photo" alt="Family relaxing together at home" hidden>
+  </section>
 
-<div id="chatOverlay" class="w-full bg-white flex flex-col max-w-5xl mx-auto min-h-screen shadow-lg">
-  <!-- Chat header -->
-  <div class="p-4 bg-indigo-600 text-white text-center shadow">
-    <h1 class="text-xl font-bold">Financial Wellness Screening Chat</h1>
-    <p class="text-xs mt-1 text-indigo-100">
-      Please answer a few quick questions so we can see if this private study is a good fit for you.
-    </p>
-  </div>
+  <section class="benefits">
+    <div class="wrap">
+      <h2>What you can discuss</h2>
 
-  <!-- Chat body -->
-  <div class="flex-1 flex flex-col bg-slate-50 p-4">
-    <div id="chatWindow" class="chat-container"></div>
-    <div id="chatControls" class="mt-4 flex flex-wrap gap-2 bg-white border-t border-slate-200 p-3 rounded-lg"></div>
-  </div>
+      <div class="cards">
+        <article>
+          <h3>Explore plan options</h3>
+          <p>Discuss coverage that may be available in your area.</p>
+        </article>
+
+        <article>
+          <h3>Review your budget</h3>
+          <p>Ask about premiums, deductibles and other costs.</p>
+        </article>
+
+        <article>
+          <h3>Talk with an agent</h3>
+          <p>Ask about the next steps for your coverage needs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap row bottom">
+    <div>
+      <h2>Ready to explore your options?</h2>
+      <p>Answer six questions or call to speak with an agent.</p>
+    </div>
+
+    <button type="button" data-options>See Your Options ›</button>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        This is an independent referral page, not an insurer or government website.
+        Coverage, premiums and eligibility vary. This screening applies only to
+        this referral, not to eligibility for other health coverage.
+      </p>
+
+      <details>
+        <summary>Privacy information</summary>
+        <p>
+          This code does not save or send your screening answers. If you call,
+          your phone provider and the business receiving the call may process
+          your phone number and call information.
+        </p>
+      </details>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="question-title">
+    <div class="row">
+      <strong id="progress"></strong>
+      <button type="button" class="secondary" data-close>Close ×</button>
+    </div>
+
+    <h2 id="question-title" tabindex="-1"></h2>
+    <div id="answers"></div>
+
+    <p class="note">This page does not save or send your answers.</p>
+  </dialog>
+
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const urlParams = new URLSearchParams(window.location.search);
-  let transactionId = urlParams.get('transaction_id') || urlParams.get('RID');
+  (() => {
+    // REPLACE THESE TWO VALUES BEFORE PUBLISHING
+    const PHONE_NUMBER = 'REPLACE_WITH_TRACKING_NUMBER';
+    const PHOTO_URL = 'REPLACE_WITH_PHOTO_URL';
 
-  // Force PureSpectrum only
-  const src = 'ps';
+    const page = document.getElementById('health-offer');
+    const photo = page.querySelector('#family-photo');
+    const dialog = page.querySelector('dialog');
+    const title = page.querySelector('#question-title');
+    const progress = page.querySelector('#progress');
+    const answers = page.querySelector('#answers');
 
-  if (!transactionId) {
-    transactionId = 'tx_' + Date.now().toString(36) +
-      Math.random().toString(36).substring(2);
-  }
-
-  const chatWindow   = document.getElementById('chatWindow');
-  const chatControls = document.getElementById('chatControls');
-
-  // =========================
-  // PureSpectrum URLs
-  // =========================
-
-  const psScreenoutUrl =
-    `https://spectrumsurveys.com/surveydone?st=18&transaction_id=${encodeURIComponent(transactionId)}`;
-
-  function getScreenoutUrl(reasonCode) {
-    return psScreenoutUrl;
-  }
-
-  const offerBaseUrl    = 'https://trkmcl.com/wy8odpg43k/p98vjj0e83';
-  const offerTrackedUrl = offerBaseUrl + '?subid=' + encodeURIComponent(transactionId);
-
-  const workerFinishUrl =
-    'https://marketcall.kayembakasongo.workers.dev/finish' +
-    '?transaction_id=' + encodeURIComponent(transactionId) +
-    '&src=ps';
-
-  function scrollToBottom() {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  }
-
-  function addBotMessage(text) {
-    const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble chat-bot';
-    bubble.innerHTML = text;
-    chatWindow.appendChild(bubble);
-    scrollToBottom();
-  }
-
-  function addUserMessage(text) {
-    const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble chat-user ml-auto';
-    bubble.textContent = text;
-    chatWindow.appendChild(bubble);
-    scrollToBottom();
-  }
-
-  function clearControls() {
-    chatControls.innerHTML = '';
-  }
-
-  function renderOptions(options) {
-    clearControls();
-    options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className =
-        'px-3 py-2 text-xs md:text-sm rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-900';
-      btn.textContent = opt.label;
-      btn.addEventListener('click', () => opt.onClick());
-      chatControls.appendChild(btn);
-    });
-    scrollToBottom();
-  }
-
-  function fadeOutAllAndThen(nextFn) {
-    const nodes = Array.from(chatWindow.children);
-    if (!nodes.length) {
-      nextFn();
-      return;
+    // Display the family photo
+    if (PHOTO_URL.startsWith('https://') || PHOTO_URL.startsWith('data:image/')) {
+      photo.src = PHOTO_URL;
+      photo.hidden = false;
     }
-    nodes.forEach(node => node.classList.add('fade-out'));
-    setTimeout(() => {
-      chatWindow.innerHTML = '';
-      nextFn();
-    }, 360);
-  }
 
-  function addVideoBubble() {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'w-full mb-4';
+    // Direct call button
+    function callNow() {
+      const number = PHONE_NUMBER.replace(/[\s().-]/g, '');
 
-    const title = document.createElement('p');
-    title.className = 'text-[11px] font-semibold text-slate-700 mb-2';
-    title.textContent =
-      'Here is a short video explaining the program for people with high balances:';
-    wrapper.appendChild(title);
-
-    const videoContainer = document.createElement('div');
-    videoContainer.className = 'video-wrapper';
-
-    const iframe = document.createElement('iframe');
-    iframe.src =
-      'https://www.facebook.com/plugins/video.php?height=314&href=' +
-      encodeURIComponent('https://www.facebook.com/reel/1205740158030889/') +
-      '&show_text=true&width=860&t=0';
-    iframe.style.border = 'none';
-    iframe.style.overflow = 'hidden';
-    iframe.scrolling = 'no';
-    iframe.frameBorder = '0';
-    iframe.allowFullscreen = true;
-    iframe.setAttribute(
-      'allow',
-      'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
-    );
-
-    videoContainer.appendChild(iframe);
-    wrapper.appendChild(videoContainer);
-
-    const hint = document.createElement('p');
-    hint.className = 'text-[11px] text-slate-600 mt-2';
-    hint.textContent =
-      'When you finish watching, scroll down and click “I\\'ve watched the video” to keep going.';
-    wrapper.appendChild(hint);
-
-    chatWindow.appendChild(wrapper);
-    scrollToBottom();
-  }
-
-  function addOfferLinkBubble() {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'w-full mb-4';
-
-    const title = document.createElement('p');
-    title.className = 'text-[11px] font-semibold text-slate-700 mb-2';
-    title.textContent =
-      'Next, open the secure website in a new tab to complete the full financial form:';
-    wrapper.appendChild(title);
-
-    const card = document.createElement('div');
-    card.className =
-      'w-full max-w-xl mx-auto bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col items-center gap-3';
-
-    const desc = document.createElement('p');
-    desc.className = 'text-xs text-slate-700 text-center';
-    desc.textContent =
-      'Click the button below to open the form. Fill everything out honestly, then return to this page.';
-    card.appendChild(desc);
-
-    const linkBtn = document.createElement('a');
-    linkBtn.href = offerTrackedUrl;
-    linkBtn.target = '_blank';
-    linkBtn.rel    = 'noopener noreferrer';
-    linkBtn.className =
-      'action-btn inline-flex items-center justify-center px-5 py-3 rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700';
-    linkBtn.textContent = 'Open Secure Form';
-    card.appendChild(linkBtn);
-
-    const note = document.createElement('p');
-    note.className = 'text-[11px] text-slate-500 text-center';
-    note.textContent =
-      'After submitting the form, come back and click “I completed the form” below.';
-    card.appendChild(note);
-
-    wrapper.appendChild(card);
-    chatWindow.appendChild(wrapper);
-    scrollToBottom();
-  }
-
-  function disqualify(reasonText, reasonCode) {
-    const finalReason =
-      reasonText ||
-      'Based on your answers, you do not match the profile for this particular research study.';
-
-    addBotMessage(finalReason);
-    addBotMessage(
-      'Please click the button below to exit this survey. Thank you for your time.'
-    );
-
-    const screenoutUrl = getScreenoutUrl(reasonCode || 'pre_screener_fail');
-
-    renderOptions([
-      {
-        label: 'Exit survey',
-        onClick: () => {
-          window.location.href = screenoutUrl;
-        }
+      if (!/^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(number)) {
+        alert('Please configure the campaign phone number first.');
+        return;
       }
-    ]);
-  }
 
-  // -----------------------------------
-  // CHAT STEPS – 8-Question Prescreener
-  // -----------------------------------
+      window.location.href = 'tel:' + number;
+    }
 
-  function startChat() {
-    addBotMessage(
-      "Hi, I'm Chloe. I'll quickly check if this private financial study is a good fit for you."
-    );
-    setTimeout(stepDebtAmount, 700);
-  }
+    // Each question is followed by the answer that continues the screening.
+    const questions = [
+      ['Do you live in the United States?', 'Yes'],
 
-  function stepDebtAmount() {
-    addBotMessage(
-      'First, about how much unsecured debt do you currently have? ' +
-      '(Credit cards, personal loans — not including mortgage or auto loans.)'
-    );
-    renderOptions([
-      {
-        label: 'Less than $5,000',
-        onClick: () => {
-          addUserMessage('Less than $5,000');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'For this specific project, we are focusing on people with more than $15,000 in unsecured balances.',
-              'debt_too_low'
-            );
-          });
-        }
-      },
-      {
-        label: '$5,000 - $9,999',
-        onClick: () => {
-          addUserMessage('$5,000 - $9,999');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'For this specific project, we are focusing on people with more than $15,000 in unsecured balances.',
-              'debt_too_low'
-            );
-          });
-        }
-      },
-      {
-        label: '$10,000 - $14,999',
-        onClick: () => {
-          addUserMessage('$10,000 - $14,999');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'For this specific project, we are focusing on people with more than $15,000 in unsecured balances.',
-              'debt_too_low'
-            );
-          });
-        }
-      },
-      {
-        label: '$15,000 - $24,999',
-        onClick: () => {
-          addUserMessage('$15,000 - $24,999');
-          fadeOutAllAndThen(stepAbilityToPay);
-        }
-      },
-      {
-        label: '$25,000 - $39,999',
-        onClick: () => {
-          addUserMessage('$25,000 - $39,999');
-          fadeOutAllAndThen(stepAbilityToPay);
-        }
-      },
-      {
-        label: '$40,000 or more',
-        onClick: () => {
-          addUserMessage('$40,000 or more');
-          fadeOutAllAndThen(stepAbilityToPay);
-        }
+      ['Can you speak with an insurance agent in English?', 'Yes'],
+
+      ['Are you between 20 and 64 years old?', 'Yes'],
+
+      ['Are you interested in reviewing health insurance options?', 'Yes'],
+
+      ['Is your annual income $50,000 or more?', 'Yes'],
+
+      [
+        'For this referral only: do you currently have cancer or AIDS, are you pregnant, or have you had a heart attack?',
+        'No'
+      ]
+    ];
+
+    let step = 0;
+
+    function addButton(text, action, primary = false) {
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.textContent = text;
+
+      if (!primary) {
+        button.className = 'secondary';
       }
-    ]);
-  }
 
-  function stepAbilityToPay() {
-    addBotMessage(
-      'Could you realistically afford at least about $250–$350 per month toward a structured plan if it helped reduce your debt?'
-    );
-    renderOptions([
-      {
-        label: 'Yes',
-        onClick: () => {
-          addUserMessage('Yes, I could afford that');
-          fadeOutAllAndThen(stepBehindPayments);
-        }
-      },
-      {
-        label: 'No',
-        onClick: () => {
-          addUserMessage('No, I really cannot');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'This project focuses on people who are able to commit at least around $250–$350 per month to a structured plan.',
-              'cannot_afford'
-            );
-          });
-        }
+      button.onclick = action;
+      answers.append(button);
+    }
+
+    // Show one question at a time
+    function showQuestion() {
+      answers.replaceChildren();
+
+      progress.textContent =
+        'Question ' + (step + 1) + ' of ' + questions.length;
+
+      title.textContent = questions[step][0];
+
+      const choices = ['Yes', 'No'];
+
+      if (step === questions.length - 1) {
+        choices.push('Prefer not to answer');
       }
-    ]);
-  }
 
-  function stepBehindPayments() {
-    addBotMessage(
-      'Are you currently behind on your credit card or loan payments?'
-    );
-    renderOptions([
-      {
-        label: 'Yes, 30+ days behind',
-        onClick: () => {
-          addUserMessage('Yes, 30+ days behind');
-          fadeOutAllAndThen(stepHardshipReason);
-        }
-      },
-      {
-        label: 'Not yet, but struggling',
-        onClick: () => {
-          addUserMessage('Not yet, but struggling');
-          fadeOutAllAndThen(stepHardshipReason);
-        }
-      },
-      {
-        label: 'No, fully current',
-        onClick: () => {
-          addUserMessage('No, fully current');
-          fadeOutAllAndThen(stepHardshipReason);
-        }
+      choices.forEach(choice => {
+        addButton(choice, () => {
+          if (choice !== questions[step][1]) {
+            showResult(false);
+          } else if (step === questions.length - 1) {
+            showResult(true);
+          } else {
+            step++;
+            showQuestion();
+          }
+        });
+      });
+
+      if (step > 0) {
+        addButton('Back', () => {
+          step--;
+          showQuestion();
+        });
       }
-    ]);
-  }
 
-  function stepHardshipReason() {
-    addBotMessage(
-      'What has caused your debt to increase the most?'
-    );
-    renderOptions([
-      {
-        label: 'Job loss',
-        onClick: () => {
-          addUserMessage('Job loss');
-          fadeOutAllAndThen(stepNumCreditLines);
-        }
-      },
-      {
-        label: 'Medical expenses',
-        onClick: () => {
-          addUserMessage('Medical expenses');
-          fadeOutAllAndThen(stepNumCreditLines);
-        }
-      },
-      {
-        label: 'Cost of living',
-        onClick: () => {
-          addUserMessage('Cost of living');
-          fadeOutAllAndThen(stepNumCreditLines);
-        }
-      },
-      {
-        label: 'Divorce / family situation',
-        onClick: () => {
-          addUserMessage('Divorce / family situation');
-          fadeOutAllAndThen(stepNumCreditLines);
-        }
-      },
-      {
-        label: 'Other',
-        onClick: () => {
-          addUserMessage('Other');
-          fadeOutAllAndThen(stepNumCreditLines);
-        }
+      title.focus();
+    }
+
+    // Show the referral result
+    function showResult(matches) {
+      answers.replaceChildren();
+      progress.textContent = 'Referral check';
+
+      if (matches) {
+        title.textContent = 'You may meet the initial referral criteria.';
+        addButton('☎ Call Now', callNow, true);
+      } else {
+        title.textContent = 'We could not confirm a match for this referral.';
+
+        const link = document.createElement('a');
+        link.href = 'https://www.healthcare.gov/';
+        link.className = 'cta';
+        link.textContent = 'Explore other coverage at HealthCare.gov';
+
+        answers.append(link);
+        addButton('Review my answer', showQuestion);
       }
-    ]);
-  }
 
-  function stepNumCreditLines() {
-    addBotMessage(
-      'How many credit cards or unsecured accounts are you juggling right now?'
-    );
-    renderOptions([
-      {
-        label: '1',
-        onClick: () => {
-          addUserMessage('1 account');
-          fadeOutAllAndThen(stepDuplicate);
-        }
-      },
-      {
-        label: '2–3',
-        onClick: () => {
-          addUserMessage('2–3 accounts');
-          fadeOutAllAndThen(stepDuplicate);
-        }
-      },
-      {
-        label: '4 or more',
-        onClick: () => {
-          addUserMessage('4 or more accounts');
-          fadeOutAllAndThen(stepDuplicate);
-        }
-      }
-    ]);
-  }
+      addButton('Return to page', () => dialog.close());
+      title.focus();
+    }
 
-  function stepDuplicate() {
-    addBotMessage(
-      'Have you already spoken with or applied to any debt-relief company in the last 30 days?'
-    );
-    renderOptions([
-      {
-        label: 'Yes, I already applied',
-        onClick: () => {
-          addUserMessage('Yes, I already applied recently');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'This project is not accepting recent duplicate applications.',
-              'duplicate'
-            );
-          });
-        }
-      },
-      {
-        label: 'No, this is my first time',
-        onClick: () => {
-          addUserMessage('No, this is my first time applying');
-          fadeOutAllAndThen(stepTCPAConsent);
-        }
-      }
-    ]);
-  }
+    // Connect the call buttons
+    page.querySelectorAll('[data-call]').forEach(button => {
+      button.onclick = callNow;
+    });
 
-  function stepTCPAConsent() {
-    addBotMessage(
-      'Are you okay with receiving a phone call from a financial specialist to discuss your options?'
-    );
-    renderOptions([
-      {
-        label: 'Yes',
-        onClick: () => {
-          addUserMessage('Yes, I’m okay with a call');
-          fadeOutAllAndThen(stepIntent);
-        }
-      },
-      {
-        label: 'No',
-        onClick: () => {
-          addUserMessage('No, I do not want any calls');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'This project is only for people who agree to receive a call from a specialist.',
-              'no_tcp_consent'
-            );
-          });
-        }
-      }
-    ]);
-  }
+    // Open the questionnaire
+    page.querySelectorAll('[data-options]').forEach(button => {
+      button.onclick = () => {
+        step = 0;
+        dialog.showModal();
+        showQuestion();
+      };
+    });
 
-  function stepIntent() {
-    addBotMessage(
-      'Are you genuinely looking for help resolving your debt (not just testing or browsing)?'
-    );
-    renderOptions([
-      {
-        label: 'Yes, I’m seriously looking for help',
-        onClick: () => {
-          addUserMessage('Yes, I’m seriously looking for help');
-          fadeOutAllAndThen(finishQual);
-        }
-      },
-      {
-        label: 'No, I’m just testing',
-        onClick: () => {
-          addUserMessage('No, I’m just testing / browsing');
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'This project is only for people who are actively looking for real help with their debt.',
-              'incentivized_or_test'
-            );
-          });
-        }
-      }
-    ]);
-  }
-
-  function finishQual() {
-    addBotMessage('Great, you look like a strong match for this study. 🎉');
-    addBotMessage(
-      'Before we move forward, please watch this short video about the program. ' +
-      'When you\'re done, please scroll down and click “I\'ve watched the video” to continue.'
-    );
-    addVideoBubble();
-
-    renderOptions([
-      {
-        label: "I've watched the video",
-        onClick: () => {
-          addUserMessage("I've watched the video");
-          fadeOutAllAndThen(stepWebsiteLinkStep);
-        }
-      }
-    ]);
-  }
-
-  function stepWebsiteLinkStep() {
-    addBotMessage(
-      'Next, you\'ll open a secure website in a new tab to complete the full financial form. ' +
-      'Please fill it out with accurate information, then return to this page. ' +
-      '⚠️ We automatically verify if the form was successfully submitted. ' +
-      'If it is not submitted, your participation will NOT be approved.'
-    );
-    addOfferLinkBubble();
-
-    renderOptions([
-      {
-        label: 'I completed the form',
-        onClick: () => {
-          addUserMessage('I completed the form');
-          fadeOutAllAndThen(stepEmailGate);
-        }
-      },
-      {
-        label: "I don't want to continue",
-        onClick: () => {
-          addUserMessage("I don't want to continue");
-          fadeOutAllAndThen(() => {
-            disqualify(
-              'No problem at all. We will not count this as a full participation.',
-              'user_quit'
-            );
-          });
-        }
-      }
-    ]);
-  }
-
-  function stepEmailGate() {
-    addBotMessage(
-      'Before we can proceed to verification, your email is <strong>mandatory</strong> so we can send you a reminder and summary of your options. ' +
-      'Please submit your email below. Once it is saved, the green <strong>Continue</strong> button will unlock.'
-    );
-
-    const formHtml = `
-      <div id="brevoBlock" class="w-full mb-4">
-        <div class="sib-form" style="text-align: center; background-color: #EFF2F7;">
-          <div id="sib-form-container" class="sib-form-container">
-            <div id="sib-container"
-                 class="sib-container--large sib-container--vertical"
-                 style="text-align:center; background-color:rgba(255,255,255,1); max-width:540px; border-radius:3px; border-width:1px; border-color:#C0CCD9; border-style:solid; margin:0 auto;">
-
-              <iframe name="brevo_iframe" id="brevo_iframe" style="display:none;"></iframe>
-
-              <form id="sib-form"
-                    method="POST"
-                    action="https://52bcaf92.sibforms.com/serve/MUIFAO5vlejSCs-rWtk8_hSGgyILb9Oi-aOLbS_zI5_FjrtRovBWkBZlGVuoCXxEbmOMZMrdo0ZllgcfYtt7jPnKOHgyHT2TYdf3Q-xFXArnK8ikp21kPr7-iXsfMeK4CtD4cAPf2oHHMJLw5OtgVzgyKMt0hXTJ3UiMJVGUXzHbWENuGdgb7j-x2xeZ6iW5f9ix4gocwCjOBdct"
-                    target="brevo_iframe">
-
-                <div style="padding: 8px 0;">
-                  <div class="sib-form-block"
-                       style="font-size:18px; text-align:left; font-weight:700; font-family:Helvetica, sans-serif; color:#3C4858; background-color:transparent;">
-                    <p>Survey Feedback Reminder</p>
-                  </div>
-                </div>
-
-                <div style="padding: 4px 0;">
-                  <div class="sib-form-block"
-                       style="font-size:13px; text-align:left; font-family:Helvetica, sans-serif; color:#3C4858; background-color:transparent;">
-                    <div class="sib-text-form-block">
-                      <p>Please provide your email so we can send you a reminder about this survey and the outcome of your request.</p>
-                    </div>
-                  </div>
-                </div>
-
-                ...
+    // Close the questionnaire
+    page.querySelector('[data-close]').onclick = () => dialog.close();
+  })();
+</script>

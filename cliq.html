@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head> 
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explore debt options</title>
@@ -77,16 +77,16 @@
 
 <body>
 <main>
-  <p>Credit card debt options</p>
+  <p>Debt options survey</p>
   <h1>Explore your debt options</h1>
-  <p>Answer a few short questions about your credit card or unsecured personal loan debt, then speak with a representative about options that may be available to you.</p>
+  <p>Answer eight short questions about your credit card debt or unsecured personal loans. If you meet the initial requirements, call a representative to discuss options that may be available to you.</p>
   <ol>
-    <li><strong>Answer seven questions</strong> about your eligible debt, payments, income, and interest in discussing options.</li>
-    <li><strong>If eligible, call the toll-free number 1 (844) 950-6935.</strong> Have your 5-digit ZIP code ready if the phone system asks for it. Stay on the line until you reach a representative. Allow at least 5 minutes to discuss your situation; entering a ZIP code alone does not complete the call.</li>
+    <li><strong>Answer eight questions</strong> about your debt, current payments, income, and ability to pay for services.</li>
+    <li><strong>If eligible, call toll-free 1 (844) 950-6935.</strong> Have your 5-digit ZIP code ready if the automated phone system asks. Stay on the line until a representative answers. Allow at least 5 minutes to discuss your situation. Entering a ZIP code alone does not complete the call.</li>
     <li><strong>Return to this page after the call</strong> to check your call status, give brief feedback, and finish the survey.</li>
   </ol>
-  <p><strong>Keep this page open while you call.</strong> You can use a separate phone if you are viewing this survey on a computer.</p>
-  <p class="muted">This inquiry does not guarantee enrollment, savings, or a particular outcome. This offer is for English-speaking callers with at least $10,000 in credit card debt or unsecured personal loans, who are current on payments, have income, and can make a minimum payment of $250 per month. Federal debt, student loans, business debt, auto loans, taxes, Indian tribal loans, and payday loans are excluded.</p>
+  <p><strong>Keep this survey page open while you call.</strong> You can use a separate phone when viewing the survey on a computer.</p>
+  <p class="muted">This offer is for English-speaking callers with at least $10,000 in credit card debt or unsecured personal loans who are current with payments, have income, and can pay at least $250 per month. Federal debt, student loans, business debt, auto loans, taxes, Indian tribal loans, and payday loans are excluded. Eligibility, savings, and enrollment are not guaranteed.</p>
 
   <p id="progressText" class="muted">Getting started</p>
   <progress id="progress" value="0" max="100"></progress>
@@ -100,7 +100,7 @@
 
       <div class="notice">
         <strong>Before you call:</strong><br>
-        Have your 5-digit ZIP code ready if the automated phone system requests it. Enter it using your phone keypad, stay on the line until a representative answers, and allow at least 5 minutes to discuss your options. Entering a ZIP code without speaking with someone does not complete this step. Return here after the call to check its status and give feedback.
+        Have your 5-digit ZIP code ready if the automated phone system asks. Enter it using your phone's keypad, stay on the line until a representative answers, and allow at least 5 minutes to discuss your options. Entering a ZIP code without speaking to a representative does not complete this step. Return here after your call to check its status and give feedback.
       </div>
 
       <a class="call" href="tel:+18449506935" id="callButton">
@@ -169,12 +169,7 @@ const questions = [
   {
     key: 'debt_type',
     text: 'What type of debt would you like to discuss?',
-    choices: [
-      'Credit card debt',
-      'Unsecured personal loans',
-      'Both credit card debt and unsecured personal loans',
-      'Another type of debt'
-    ],
+    choices: ['Credit card debt', 'Unsecured personal loans', 'Both', 'Another type of debt'],
     passes: answer => answer !== 'Another type of debt'
   },
   {
@@ -184,6 +179,12 @@ const questions = [
     passes: answer => answer === 'Yes, $10,000 or more'
   },
   {
+    key: 'excluded_debt',
+    text: 'Do you have federal debt, student loans, business debt, auto loans, tax debt, Indian tribal loans, or payday loans?',
+    choices: ['No, none of these', 'Yes', 'Not sure'],
+    passes: answer => answer === 'No, none of these'
+  },
+  {
     key: 'current_payments',
     text: 'Are you current with payments on the debt you want to discuss?',
     choices: ['Yes', 'No', 'Not sure'],
@@ -191,7 +192,7 @@ const questions = [
   },
   {
     key: 'monthly_payment',
-    text: 'Are you able to make a payment of at least $250 per month?',
+    text: 'Can you make a payment of at least $250 per month?',
     choices: ['Yes', 'No', 'Not sure'],
     passes: answer => answer === 'Yes'
   },

@@ -1,643 +1,552 @@
-
 <!doctype html>
-<html lang="en" class="supernova">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1" />
-  <meta name="HandheldFriendly" content="true" />
-  <title>Debt Offer Match Feedback Survey</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- ✅ Tesseract.js v6 -->
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.min.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore debt options</title>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .form-all { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-    .form-header-group { background: linear-gradient(120deg, #60a5fa 0%, #2563eb 100%); }
-    .action-btn { transition: background-color 0.3s, transform 0.2s; cursor: pointer; }
-    .action-btn:hover { transform: translateY(-2px); }
-    .disabled-btn { opacity: 0.5; pointer-events: none; cursor: not-allowed; }
-    .loader {
-      border: 4px solid #f3f3f3;
-      border-top: 4px solid #2563eb;
-      border-radius: 50%;
-      width: 30px; height: 30px;
-      animation: spin 1s linear infinite;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f7f6;
+      color: #17332e;
+      font: 16px/1.5 system-ui, Arial, sans-serif;
     }
-    @keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
-
-    .qualification-list li {
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%2322c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') no-repeat left center;
-      padding-left: 30px;
-      margin-bottom: 8px;
+    main { max-width: 680px; margin: auto; padding: 24px 16px 60px; }
+    h1 { font-size: clamp(29px, 6vw, 42px); line-height: 1.15; }
+    .muted { color: #536862; font-size: 14px; }
+    .card {
+      background: white;
+      border: 1px solid #dce7e2;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 30px #143d3010;
     }
-
-    /* ✅ Range aesthetics */
-    input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 34px; }
-    input[type=range]::-webkit-slider-runnable-track { height: 8px; background: #e5e7eb; border-radius: 9999px; }
-    input[type=range]::-moz-range-track { height: 8px; background: #e5e7eb; border-radius: 9999px; }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -10px; width: 28px; height: 28px; border-radius: 9999px; background: #2563eb; border: 4px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.2); cursor: pointer; }
-    input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 9999px; background: #2563eb; border: 4px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.2); cursor: pointer; }
+    #surveyPage { min-width: 0; }
+    #question {
+      font-size: 23px;
+      font-weight: 650;
+      line-height: 1.3;
+      margin: 12px 0 20px;
+    }
+    #options { display: grid; gap: 10px; margin: 18px 0; }
+    button, .call {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border: 1px solid #a9c8bb;
+      border-radius: 10px;
+      background: white;
+      color: #154639;
+      font: inherit;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover { background: #edf5f0; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .call, .primary {
+      background: #087b60;
+      border-color: #087b60;
+      color: white;
+    }
+    .call { font-size: 20px; margin: 18px 0; }
+    label { display: block; margin-top: 15px; font-weight: 600; }
+    input[type="tel"], textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #a9c8bb;
+      border-radius: 9px;
+      font: inherit;
+    }
+    input[type="checkbox"] { margin-right: 8px; }
+    .notice {
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 9px;
+      background: #fff4d3;
+    }
+    .hidden { display: none !important; }
+    progress { width: 100%; accent-color: #087b60; }
+    :focus-visible { outline: 3px solid #e0a129; outline-offset: 2px; }
   </style>
 </head>
 
-<body class="bg-gray-100 min-h-screen p-4 md:p-6">
-  <div class="form-all w-full max-w-4xl mx-auto bg-white rounded-2xl p-6 md:p-8 lg:p-12">
+<body>
+<main>
+  <p>Credit card debt options</p>
+  <h1>Explore your debt options</h1>
+  <p>Answer a few short questions about your credit card or unsecured personal loan debt, then speak with a representative about options that may be available to you.</p>
+  <ol>
+    <li><strong>Answer seven questions</strong> about your eligible debt, payments, income, and interest in discussing options.</li>
+    <li><strong>If eligible, call the toll-free number 1 (844) 950-6935.</strong> Have your 5-digit ZIP code ready if the phone system asks for it. Stay on the line until you reach a representative. Allow at least 5 minutes to discuss your situation; entering a ZIP code alone does not complete the call.</li>
+    <li><strong>Return to this page after the call</strong> to check your call status, give brief feedback, and finish the survey.</li>
+  </ol>
+  <p><strong>Keep this page open while you call.</strong> You can use a separate phone if you are viewing this survey on a computer.</p>
+  <p class="muted">This inquiry does not guarantee enrollment, savings, or a particular outcome. This offer is for English-speaking callers with at least $10,000 in credit card debt or unsecured personal loans, who are current on payments, have income, and can make a minimum payment of $250 per month. Federal debt, student loans, business debt, auto loans, taxes, Indian tribal loans, and payday loans are excluded.</p>
 
-    <div id="mainContent">
+  <p id="progressText" class="muted">Getting started</p>
+  <progress id="progress" value="0" max="100"></progress>
 
-      <!-- ========================= PRESCREENER 1 ========================= -->
-      <div id="screen1" class="p-4 bg-slate-50 border border-slate-200 rounded-lg mb-6">
-        <h2 class="text-xl font-semibold text-gray-800 mb-3">Do you currently have any personal debt?</h2>
+  <section id="surveyPage" class="card" aria-label="Debt questions">
+    <h2 id="question" aria-live="polite"></h2>
+    <div id="options"></div>
 
-        <div class="space-y-3">
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="radio" name="hasDebt" value="yes" class="mt-1">
-            <div>
-              <div class="font-semibold">Yes</div>
-              <div class="text-sm text-slate-600">I have one or more debts.</div>
-            </div>
-          </label>
+    <div id="callPanel" class="hidden">
+      <p>Call to discuss your eligible debt and possible options with a representative. Allow at least 5 minutes for the conversation.</p>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="radio" name="hasDebt" value="no" class="mt-1">
-            <div>
-              <div class="font-semibold">No</div>
-              <div class="text-sm text-slate-600">I do not have any debt.</div>
-            </div>
-          </label>
-        </div>
-
-        <div class="mt-4 text-center">
-          <button id="screen1Next"
-                  class="action-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg disabled-btn"
-                  type="button">
-            Next
-          </button>
-        </div>
+      <div class="notice">
+        <strong>Before you call:</strong><br>
+        Have your 5-digit ZIP code ready if the automated phone system requests it. Enter it using your phone keypad, stay on the line until a representative answers, and allow at least 5 minutes to discuss your options. Entering a ZIP code without speaking with someone does not complete this step. Return here after the call to check its status and give feedback.
       </div>
 
-      <!-- ========================= PRESCREENER 2: DEBT TYPES ========================= -->
-      <div id="screen2" class="p-4 bg-slate-50 border border-slate-200 rounded-lg mb-6" style="display:none;">
-        <h2 class="text-xl font-semibold text-gray-800 mb-2">Which types of debt do you currently have?</h2>
-        <p class="text-gray-700 mb-4 text-sm">Select all that apply.</p>
+      <a class="call" href="tel:+18449506935" id="callButton">
+        Call toll-free 1 (844) 950-6935
+      </a>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="credit_cards">
-            <div>
-              <div class="font-semibold">Credit Cards</div>
-              <div class="text-xs text-slate-600">Visa / Mastercard / store cards.</div>
-            </div>
-          </label>
+      <p class="muted">
+        On a computer? Dial the number from your phone, then return here.
+        Enter the number you called from so we can look for your call.
+      </p>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="personal_loans">
-            <div>
-              <div class="font-semibold">Personal Loans</div>
-              <div class="text-xs text-slate-600">Unsecured installment loans.</div>
-            </div>
-          </label>
+      <p id="callStatus" class="notice" role="status">
+        No call has been verified yet.
+      </p>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="medical">
-            <div>
-              <div class="font-semibold">Medical Debt</div>
-              <div class="text-xs text-slate-600">Hospital / clinic bills.</div>
-            </div>
-          </label>
+      <button id="checkStatus" type="button">Check call status</button>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="private_student_loans">
-            <div>
-              <div class="font-semibold">Private Student Loans</div>
-              <div class="text-xs text-slate-600">Not federal loans.</div>
-            </div>
-          </label>
+      <form id="verifyForm">
+        <label for="phone">Number you used to call (US)</label>
+        <input id="phone" type="tel" inputmode="tel"
+               placeholder="(202) 555-0123" required>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="auto_loan">
-            <div>
-              <div class="font-semibold">Auto Loan</div>
-              <div class="text-xs text-slate-600">Vehicle loan (non-lease).</div>
-            </div>
-          </label>
+        <label class="muted">
+          <input id="phoneConsent" type="checkbox" required>
+          I agree to send this number to the call verification service to match my call.
+        </label>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="collections">
-            <div>
-              <div class="font-semibold">Collections</div>
-              <div class="text-xs text-slate-600">Accounts in collections.</div>
-            </div>
-          </label>
+        <button id="verifyButton" type="submit">Match my call</button>
+      </form>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="payday">
-            <div>
-              <div class="font-semibold">Payday / Cash Advance</div>
-              <div class="text-xs text-slate-600">Short-term or advance loans.</div>
-            </div>
-          </label>
+      <button id="continueCall" class="primary" type="button" disabled>
+        Continue after verification
+      </button>
+      <button id="failedCall" type="button">
+        I couldn't reach anyone
+      </button>
+    </div>
 
-          <label class="flex items-start gap-3 p-3 rounded-xl border bg-white cursor-pointer">
-            <input type="checkbox" class="mt-1 debtType" value="other">
-            <div>
-              <div class="font-semibold">Other</div>
-              <div class="text-xs text-slate-600">Other debts.</div>
-            </div>
-          </label>
-        </div>
+    <div id="feedbackPanel" class="hidden">
+      <label for="comments">Anything else you'd like to share? (Optional)</label>
+      <textarea id="comments" rows="3" maxlength="2000"
+                placeholder="Please do not include sensitive personal information."></textarea>
+      <button id="submit" class="primary" type="button">Submit feedback</button>
+      <p id="submitStatus" role="status"></p>
+    </div>
+  </section>
+  <button id="exitSurvey" type="button" style="margin-top: 16px;">Exit survey</button>
 
-        <div class="mt-4 text-center">
-          <button id="screen2Next"
-                  class="action-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg disabled-btn"
-                  type="button">
-            Next
-          </button>
-        </div>
-      </div>
-
-      <!-- ========================= PRESCREENER 3: SLIDER TOTAL ========================= -->
-      <div id="screen3" class="p-4 bg-slate-50 border border-slate-200 rounded-lg mb-6" style="display:none;">
-        <h2 class="text-xl font-semibold text-gray-800 mb-2">About how much debt do you currently have in total?</h2>
-        <p class="text-gray-700 mb-4 text-sm">Use the slider to select your total estimated debt (USD).</p>
-
-        <div class="bg-white border rounded-xl p-4">
-          <div class="text-center">
-            <div id="debtAmountDisplay" class="text-5xl font-extrabold text-blue-600">$0</div>
-            <div class="text-xs text-gray-600 mt-1">Total estimated debt</div>
-          </div>
-
-          <div class="mt-4">
-            <input type="range" id="debtSlider" min="0" max="100000" value="0" step="100">
-          </div>
-
-          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
-            <label class="text-sm text-gray-700 sm:col-span-1" for="debtNumber">Or type exact amount</label>
-            <input type="text" id="debtNumber" inputmode="numeric"
-                   class="sm:col-span-2 w-full p-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-blue-500"
-                   placeholder="e.g. 12,450">
-          </div>
-
-          <p id="moveHint" class="text-sm text-gray-600 mt-2 text-center">
-            Please move the slider (or type your amount) to continue.
-          </p>
-        </div>
-
-        <div class="mt-4 text-center">
-          <button id="screen3Next"
-                  class="action-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg disabled-btn"
-                  type="button">
-            Next
-          </button>
-        </div>
-      </div>
-
-      <!-- ========================= MAIN SURVEY ========================= -->
-      <div id="surveyAfterScreener" style="display:none;">
-
-        <!-- Header -->
-        <div class="form-header-group header-large mb-8 p-6 rounded-xl text-white text-center">
-          <h1 class="text-2xl md:text-3xl font-bold">Debt Offer Match Feedback Survey</h1>
-          <p class="mt-2 text-base md:text-lg">Help us understand how clear and useful a debt-offer matching experience is.</p>
-        </div>
-
-        <!-- Who can participate -->
-        <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg mb-6">
-          <h2 class="text-xl font-semibold text-gray-800 mb-3">Who Can Participate?</h2>
-          <p class="text-gray-700 mb-4">Please proceed if the following is true for you:</p>
-          <ul class="qualification-list list-none">
-            <li>You currently have personal debt.</li>
-            <li>You are willing to complete a short questionnaire on your mobile phone.</li>
-            <li>You can take and upload a screenshot showing what appeared after you submitted the form.</li>
-          </ul>
-          <p class="text-xs text-gray-600 mt-2">Note: Some participants may not qualify to continue based on their answers.</p>
-        </div>
-
-        <!-- How to participate (UPDATED) -->
-        <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg mb-6">
-          <h2 class="text-xl font-semibold text-blue-800 mb-3">How To Participate</h2>
-          <ol class="list-decimal list-inside text-gray-700 space-y-2">
-            <li><strong>Open the website</strong> using the button below (it opens in a new tab).</li>
-            <li><strong>Complete and submit the form</strong> on the website.</li>
-            <li>
-              After submitting, you may see either:
-              <ul class="list-disc list-inside mt-2 text-gray-700">
-                <li>a <strong>results page</strong> showing one or more offers, or</li>
-                <li>you may be <strong>redirected directly to one offer</strong>.</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Take a screenshot</strong> of what you see after submitting
-              (results page or the offer page you were redirected to).
-            </li>
-            <li>
-              <strong>Optional:</strong> If you want to enroll, sign up, or call a company shown, you may do so —
-              it is completely your choice.
-            </li>
-            <li><strong>Return to this survey tab</strong> and upload your screenshot below for verification.</li>
-            <li>After verification, answer a few short questions about what you saw.</li>
-          </ol>
-        </div>
-
-        <!-- Important info -->
-        <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg mb-6">
-          <h3 class="text-lg font-semibold text-amber-900">Important</h3>
-          <p class="text-gray-700 mt-2">
-            The website you will use is a real third-party service that may show offers from independent providers.
-            We are not the website and we are not the companies shown. There is no obligation to sign up for any service.
-          </p>
-        </div>
-
-        <!-- Step 1: Open website -->
-        <h2 class="text-2xl font-bold text-center text-gray-800 my-6">
-          Step 1: Open the website and submit the form
-        </h2>
-
-        <div class="mt-3 text-xs text-gray-600">
-          ⚠️ <b>Important:</b> The website will open in a <b>new tab</b>. Please do not close this survey tab.
-          Complete and submit the form, then <b>return to this tab</b> to upload your screenshot and finish the survey.
-        </div>
-
-        <div class="p-4 bg-white border border-gray-200 rounded-lg mt-3">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div>
-              <div class="font-semibold text-gray-800">Website</div>
-              <div class="text-sm text-gray-600">
-                Complete and submit the form. After submission, screenshot what appears (results page or direct offer redirect).
-              </div>
-            </div>
-            <button id="openWebsiteBtn"
-                    class="action-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg"
-                    type="button">
-              Open Website
-            </button>
-          </div>
-
-          <div class="mt-3 text-xs text-gray-600">
-            Tip: Use your <b>mobile phone</b>. Make sure the screenshot clearly shows the page title/headline and visible offer details.
-          </div>
-        </div>
-
-        <!-- Verification -->
-        <div class="p-4 bg-orange-50 border border-orange-200 rounded-lg mt-8">
-          <h3 class="text-lg font-semibold text-orange-800">Step 2: Upload & Verify Screenshot</h3>
-          <p class="text-gray-700 mt-2">
-            Upload a screenshot of what you saw immediately after submitting the form
-            (either the results page or a direct offer page).
-          </p>
-
-          <div class="mt-4">
-            <input type="file" id="imageUpload" accept="image/*"
-              class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200"/>
-          </div>
-
-          <div class="mt-4 text-center">
-            <button id="validateButton"
-                    class="action-btn w-full md:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg"
-                    type="button">
-              Verify Screenshot
-            </button>
-          </div>
-
-          <div id="validationResult" class="mt-4 text-center font-semibold" style="display:none;"></div>
-
-          <div class="mt-3 text-xs text-gray-600">
-            Attempts remaining: <b><span id="attemptsLeft">3</span></b>
-          </div>
-        </div>
-
-        <!-- Quick feedback (shown after verification) -->
-        <div id="feedbackBlock" class="p-4 bg-emerald-50 border border-emerald-200 rounded-lg mt-8" style="display:none;">
-          <h3 class="text-lg font-semibold text-emerald-900">Step 3: Quick Feedback</h3>
-
-          <div class="mt-4 grid gap-4">
-
-            <!-- NEW: What did you see? -->
-            <div class="bg-white border border-emerald-100 rounded-lg p-4">
-              <div class="font-semibold text-gray-800">What did you see after submitting the form?</div>
-              <div class="mt-2 space-y-2 text-gray-700">
-                <label class="flex items-center gap-2">
-                  <input type="radio" name="whatSaw" value="results"> Results page with multiple offers
-                </label>
-                <label class="flex items-center gap-2">
-                  <input type="radio" name="whatSaw" value="direct"> Redirected directly to one offer
-                </label>
-                <label class="flex items-center gap-2">
-                  <input type="radio" name="whatSaw" value="other"> Something else / not sure
-                </label>
-              </div>
-            </div>
-
-            <div class="bg-white border border-emerald-100 rounded-lg p-4">
-              <label class="block font-semibold text-gray-800">How many offers/options were shown (if any)?</label>
-              <input id="offersCount" type="number" min="0" step="1" inputmode="numeric"
-                     class="mt-2 w-full border rounded-lg p-3"
-                     placeholder="Enter a number (example: 2)" />
-              <p class="text-xs text-gray-600 mt-2">If you were redirected to one offer, enter 1.</p>
-            </div>
-
-            <div class="bg-white border border-emerald-100 rounded-lg p-4">
-              <div class="font-semibold text-gray-800">Did you click anything or continue on the offer page?</div>
-              <div class="mt-2 space-y-2 text-gray-700">
-                <label class="flex items-center gap-2"><input type="radio" name="connected" value="yes"> Yes</label>
-                <label class="flex items-center gap-2"><input type="radio" name="connected" value="no"> No</label>
-              </div>
-              <p class="text-xs text-gray-600 mt-2">
-                Optional: if you decided to sign up or call, that was your choice.
-              </p>
-            </div>
-
-            <div class="bg-white border border-emerald-100 rounded-lg p-4">
-              <div class="font-semibold text-gray-800">Would you consider any offer you saw?</div>
-              <div class="mt-2 space-y-2 text-gray-700">
-                <label class="flex items-center gap-2"><input type="radio" name="consider" value="yes"> Yes</label>
-                <label class="flex items-center gap-2"><input type="radio" name="consider" value="maybe"> Maybe</label>
-                <label class="flex items-center gap-2"><input type="radio" name="consider" value="no"> No</label>
-              </div>
-            </div>
-
-            <div class="bg-white border border-emerald-100 rounded-lg p-4">
-              <label class="block font-semibold text-gray-800">Any comments? (optional)</label>
-              <textarea id="comments" rows="4" class="mt-2 w-full border rounded-lg p-3"
-                        placeholder="Share anything about what you saw after submitting the form..."></textarea>
-            </div>
-          </div>
-
-          <div class="mt-4 text-xs text-emerald-900">
-            ✅ To finish, upload a valid screenshot and answer the required questions.
-          </div>
-        </div>
-
-        <!-- Finish -->
-        <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg mt-8">
-          <h3 class="text-lg font-semibold text-yellow-800">❗ Important</h3>
-          <p class="text-gray-700 mt-2">
-            To finish, you must upload a valid screenshot and complete the short feedback questions.
-          </p>
-        </div>
-
-        <div class="mt-8 flex flex-col md:flex-row justify-center gap-4">
-          <button id="abandonSurveyButton"
-                  class="action-btn inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg"
-                  type="button">
-            Abandon Survey
-          </button>
-
-          <button id="finishSurveyButton"
-                  class="action-btn inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg disabled-btn"
-                  type="button">
-            Finish Survey
-          </button>
-        </div>
-
-      </div><!-- /surveyAfterScreener -->
-    </div><!-- /mainContent -->
-  </div><!-- /form-all -->
+  <p class="muted">
+    Calling shares your caller information with the phone service and representative.
+    Entering your number above sends it to the call verification service.
+  </p>
+</main>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  const urlParams = new URLSearchParams(window.location.search);
-  let transactionId = urlParams.get('transaction_id') || urlParams.get('RID');
-  if (!transactionId) transactionId = 'tx_' + Date.now().toString(36) + Math.random().toString(36).substring(2);
+'use strict';
 
-  const abandonUrl = `https://spectrumsurveys.com/surveydone?st=18&transaction_id=${encodeURIComponent(transactionId)}`;
-  const finishUrl  = `https://spectrumsurveys.com/surveydone?st=21&transaction_id=${encodeURIComponent(transactionId)}`;
+const WORKER = 'https://marketcall3.kayembakasongo.workers.dev';
+const $ = id => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const transactionId = (
+  query.get('RID') || query.get('transaction_id') || ''
+).trim();
 
-  const screen1 = document.getElementById('screen1');
-  const screen2 = document.getElementById('screen2');
-  const screen3 = document.getElementById('screen3');
-  const surveyAfterScreener = document.getElementById('surveyAfterScreener');
-
-  const s1Next = document.getElementById('screen1Next');
-  const s2Next = document.getElementById('screen2Next');
-  const s3Next = document.getElementById('screen3Next');
-
-  let hasDebt = null;
-
-  const debtTypeEls = Array.from(document.querySelectorAll('.debtType'));
-  const debtSlider = document.getElementById('debtSlider');
-  const debtAmountDisplay = document.getElementById('debtAmountDisplay');
-  const debtNumber = document.getElementById('debtNumber');
-  const moveHint = document.getElementById('moveHint');
-
-  let amountWasSet = false;
-  let debtTotalValue = 0;
-
-  function toInt(s){
-    const n = parseInt(String(s||'').replace(/[^\d]/g,''), 10);
-    return isNaN(n) ? 0 : n;
+const questions = [
+  {
+    key: 'debt_type',
+    text: 'What type of debt would you like to discuss?',
+    choices: [
+      'Credit card debt',
+      'Unsecured personal loans',
+      'Both credit card debt and unsecured personal loans',
+      'Another type of debt'
+    ],
+    passes: answer => answer !== 'Another type of debt'
+  },
+  {
+    key: 'eligible_debt_amount',
+    text: 'Do you have at least $10,000 in credit card debt or unsecured personal loans?',
+    choices: ['Yes, $10,000 or more', 'Less than $10,000', 'Not sure'],
+    passes: answer => answer === 'Yes, $10,000 or more'
+  },
+  {
+    key: 'current_payments',
+    text: 'Are you current with payments on the debt you want to discuss?',
+    choices: ['Yes', 'No', 'Not sure'],
+    passes: answer => answer === 'Yes'
+  },
+  {
+    key: 'monthly_payment',
+    text: 'Are you able to make a payment of at least $250 per month?',
+    choices: ['Yes', 'No', 'Not sure'],
+    passes: answer => answer === 'Yes'
+  },
+  {
+    key: 'income',
+    text: 'Are you employed or do you have another source of income to pay for services?',
+    choices: ['Yes', 'No'],
+    passes: answer => answer === 'Yes'
+  },
+  {
+    key: 'language',
+    text: 'Can you speak with the representative in English?',
+    choices: ['Yes', 'No'],
+    passes: answer => answer === 'Yes'
+  },
+  {
+    key: 'interest',
+    text: 'Would you like to speak with a representative about possible debt options?',
+    choices: ['Yes, I would', 'No'],
+    passes: answer => answer === 'Yes, I would'
   }
-  function fmtMoney(n){
-    return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}).format(n);
+];
+
+let answers = {};
+let step = 0;
+let stage = 'start';
+let verified = false;
+let callOutcome = '';
+let busy = false;
+let submissionId = '';
+
+function screenOut() {
+  if (!transactionId) {
+    say('Your participant ID is missing. Reopen your original invitation link.');
+    showOptions([]);
+    return;
   }
-  function setSliderUI(val){
-    const v = Math.max(0, Math.min(100000, toInt(val)));
-    debtTotalValue = v;
-    debtSlider.value = String(v);
-    debtNumber.value = v ? v.toLocaleString('en-US') : '';
-    debtAmountDisplay.textContent = v >= 100000 ? `${fmtMoney(v)}+` : fmtMoney(v);
-  }
-  function updateSliderGate(){
-    if (amountWasSet) s3Next.classList.remove('disabled-btn');
-    else s3Next.classList.add('disabled-btn');
-  }
-  function markAmountSet(){
-    amountWasSet = true;
-    if (moveHint) moveHint.style.display = 'none';
-    updateSliderGate();
-  }
+  const url = new URL('https://samplicio.us/s/ClientCallBack.aspx?RIS=20');
+  url.searchParams.set('RID', transactionId);
+  location.assign(url.href);
+}
 
-  setSliderUI(0);
-  updateSliderGate();
+function setProgress(value, text) {
+  $('progress').value = value;
+  $('progressText').textContent = text;
+}
 
-  document.querySelectorAll('input[name="hasDebt"]').forEach(r => {
-    r.addEventListener('change', () => {
-      hasDebt = r.value;
-      s1Next.classList.remove('disabled-btn');
-    });
-  });
-
-  function updateTypesGate(){
-    const any = debtTypeEls.some(x => x.checked);
-    if (any) s2Next.classList.remove('disabled-btn');
-    else s2Next.classList.add('disabled-btn');
-  }
-  debtTypeEls.forEach(x => x.addEventListener('change', updateTypesGate));
-  updateTypesGate();
-
-  debtSlider.addEventListener('input', (e)=>{ setSliderUI(e.target.value); markAmountSet(); });
-  debtSlider.addEventListener('change', (e)=>{ setSliderUI(e.target.value); markAmountSet(); });
-  debtNumber.addEventListener('input', (e)=>{ setSliderUI(e.target.value); markAmountSet(); });
-  debtNumber.addEventListener('blur', ()=> {
-    const v = toInt(debtNumber.value);
-    debtNumber.value = v ? v.toLocaleString('en-US') : '';
-  });
-
-  s1Next.addEventListener('click', () => {
-    if (s1Next.classList.contains('disabled-btn')) return;
-    if (hasDebt === 'no') { window.location.href = abandonUrl; return; }
-    screen1.style.display = 'none';
-    screen2.style.display = 'block';
-    window.scrollTo(0, 0);
-  });
-
-  s2Next.addEventListener('click', () => {
-    if (s2Next.classList.contains('disabled-btn')) return;
-    screen2.style.display = 'none';
-    screen3.style.display = 'block';
-    window.scrollTo(0, 0);
-  });
-
-  s3Next.addEventListener('click', () => {
-    if (s3Next.classList.contains('disabled-btn')) return;
-
-    /* NOTE: you can keep your silent min rule here if you still want it
-       (it does not display anything to the participant) */
-    if (debtTotalValue < 15000) {
-      window.location.href = abandonUrl;
-      return;
+function scrollPage() {
+  requestAnimationFrame(() => {
+    const page = $('surveyPage');
+    if (page.getBoundingClientRect().top < 0) {
+      page.scrollIntoView({ block: 'start' });
     }
-
-    screen3.style.display = 'none';
-    surveyAfterScreener.style.display = 'block';
-    window.scrollTo(0, 0);
   });
+}
 
-  // MAIN SURVEY
-  const openWebsiteBtn = document.getElementById('openWebsiteBtn');
-  const abandonSurveyButton = document.getElementById('abandonSurveyButton');
-  const finishSurveyButton = document.getElementById('finishSurveyButton');
+function say(text) {
+  $('question').textContent = text;
+  scrollPage();
+}
 
-  const validateButton = document.getElementById('validateButton');
-  const imageUpload = document.getElementById('imageUpload');
-  const validationResult = document.getElementById('validationResult');
-
-  const feedbackBlock = document.getElementById('feedbackBlock');
-  const attemptsLeftEl = document.getElementById('attemptsLeft');
-
-  const offersCountEl = document.getElementById('offersCount');
-  const commentsEl = document.getElementById('comments');
-
-  const targetWebsite = 'https://trkmcl.com/wy8odpg43k/xwndpp7qne';
-
-  const MAX_ATTEMPTS = 3;
-  let attemptsUsed = 0;
-  attemptsLeftEl.textContent = String(MAX_ATTEMPTS - attemptsUsed);
-
-  // ✅ Make OCR accept either results page OR direct offer page words
-  const SIGNALS = [
-    'congratulations','you qualify','special offers','pre-qualified','qualified',
-    'offer','offers','recommended','approval','approved','apply now','next steps',
-    'debt','relief','settlement','lower payment','payment'
-  ];
-
-  function normalize(s) {
-    return (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function hasEnoughSignals(text) {
-    const t = normalize(text);
-    let hits = 0;
-    for (const s of SIGNALS) if (t.includes(normalize(s))) hits++;
-    return hits >= 2;
-  }
-  function setFinishEnabled(enabled) {
-    if (enabled) finishSurveyButton.classList.remove('disabled-btn');
-    else finishSurveyButton.classList.add('disabled-btn');
-  }
-  function feedbackIsComplete() {
-    const offers = (offersCountEl.value || '').trim();
-    const connected = document.querySelector('input[name="connected"]:checked');
-    const consider = document.querySelector('input[name="consider"]:checked');
-    const whatSaw = document.querySelector('input[name="whatSaw"]:checked');
-    return offers !== '' && !!connected && !!consider && !!whatSaw;
-  }
-  function updateFinishGate() {
-    const can = window.__ocr_ok === true && feedbackIsComplete();
-    setFinishEnabled(can);
-  }
-
-  openWebsiteBtn.addEventListener('click', () => window.open(targetWebsite, '_blank', 'noopener'));
-  abandonSurveyButton.addEventListener('click', () => window.location.href = abandonUrl);
-
-  finishSurveyButton.addEventListener('click', () => {
-    if (!finishSurveyButton.classList.contains('disabled-btn')) window.location.href = finishUrl;
+function showOptions(items) {
+  $('options').replaceChildren();
+  items.forEach(([label, action]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', action);
+    $('options').append(button);
   });
+  scrollPage();
+}
 
-  validateButton.addEventListener('click', async () => {
-    if (!imageUpload.files || imageUpload.files.length === 0) {
-      validationResult.textContent = '❌ Please upload the screenshot first.';
-      validationResult.style.color = 'red';
-      validationResult.style.display = 'block';
-      return;
-    }
+function showQuestion() {
+  stage = 'questions';
+  setProgress(Math.round(step * 45 / questions.length), `Question ${step + 1} of ${questions.length}`);
 
-    const file = imageUpload.files[0];
-    validationResult.style.display = 'block';
-    validationResult.style.color = 'orange';
-    validationResult.innerHTML = '<div class="loader mx-auto"></div><p class="mt-2">Analyzing screenshot...</p>';
+  const item = questions[step];
+  say(item.text);
 
-    validateButton.disabled = true;
-    setFinishEnabled(false);
+  showOptions(item.choices.map(choice => [
+    choice,
+    () => {
+      showOptions([]);
+      answers[item.key] = choice;
 
-    try {
-      const { data: { text } } = await Tesseract.recognize(file, 'eng', { logger: () => {} });
-      const ok = hasEnoughSignals(text);
+      if (!item.passes(choice)) {
+        screenOut();
+        return;
+      }
 
-      if (ok) {
-        window.__ocr_ok = true;
-        validationResult.textContent = '✅ Screenshot validated successfully! Please complete the questions below, then finish the survey.';
-        validationResult.style.color = 'green';
-        feedbackBlock.style.display = 'block';
-        updateFinishGate();
+      step++;
+
+      if (step < questions.length) {
+        showQuestion();
       } else {
-        attemptsUsed += 1;
-        const left = MAX_ATTEMPTS - attemptsUsed;
-        attemptsLeftEl.textContent = String(left);
-
-        window.__ocr_ok = false;
-        feedbackBlock.style.display = 'none';
-        validationResult.textContent = '❌ We could not verify that page. Please upload the screenshot from the page you saw after submitting the form.';
-        validationResult.style.color = 'red';
-
-        if (left <= 0) {
-          validationResult.textContent = '❌ Verification failed. No attempts remaining. Redirecting...';
-          setTimeout(() => { window.location.href = abandonUrl; }, 800);
-        }
+        showCall();
       }
-    } catch (error) {
-      attemptsUsed += 1;
-      const left = MAX_ATTEMPTS - attemptsUsed;
-      attemptsLeftEl.textContent = String(left);
-
-      window.__ocr_ok = false;
-      feedbackBlock.style.display = 'none';
-      validationResult.textContent = '❌ Error analyzing image. Please try again.';
-      validationResult.style.color = 'red';
-
-      if (left <= 0) {
-        validationResult.textContent = '❌ Verification failed. No attempts remaining. Redirecting...';
-        setTimeout(() => { window.location.href = abandonUrl; }, 800);
-      }
-    } finally {
-      validateButton.disabled = false;
     }
+  ]));
+}
+
+function callStatus(message) {
+  $('callStatus').textContent = message;
+}
+
+function showCall() {
+  stage = 'call';
+  setProgress(50, 'Debt options call');
+  say('Call to discuss your debt options');
+  showOptions([]);
+  $('callPanel').classList.remove('hidden');
+
+  if (!transactionId) {
+    callStatus(
+      'Your invitation is missing its participant ID. Reopen your original link to enable call matching.'
+    );
+  }
+  scrollPage();
+}
+
+function markVerified() {
+  verified = true;
+  $('continueCall').disabled = false;
+  callStatus('Your call has been verified. You can continue.');
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(WORKER + path, {
+    ...options,
+    cache: 'no-store'
   });
 
-  offersCountEl.addEventListener('input', updateFinishGate);
-  commentsEl.addEventListener('input', updateFinishGate);
-  document.querySelectorAll('input[name="connected"]').forEach(r => r.addEventListener('change', updateFinishGate));
-  document.querySelectorAll('input[name="consider"]').forEach(r => r.addEventListener('change', updateFinishGate));
-  document.querySelectorAll('input[name="whatSaw"]').forEach(r => r.addEventListener('change', updateFinishGate));
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || 'Request failed');
+  }
+  return data;
+}
 
-  window.__ocr_ok = false;
-  setFinishEnabled(false);
+async function checkStatus() {
+  if (busy || stage !== 'call' || verified) return;
+
+  if (!transactionId) {
+    callStatus('Reopen your original invitation link to enable call matching.');
+    return;
+  }
+
+  busy = true;
+  callStatus('Checking your call...');
+
+  try {
+    const data = await api(
+      '/status?transaction_id=' + encodeURIComponent(transactionId)
+    );
+
+    if (data.status === 'verified') {
+      markVerified();
+    } else {
+      callStatus(
+        'No qualifying call is linked yet. If you called from another phone, enter that number below.'
+      );
+    }
+  } catch {
+    callStatus('Could not check your call right now. Please try again.');
+  } finally {
+    busy = false;
+  }
+}
+
+function normalizePhone(value) {
+  let digits = value.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('1')) {
+    digits = digits.slice(1);
+  }
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits)
+    ? '+1' + digits
+    : null;
+}
+
+$('verifyForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy || stage !== 'call') return;
+
+  const phone = normalizePhone($('phone').value);
+  if (!phone) {
+    callStatus('Enter a valid 10-digit US phone number.');
+    return;
+  }
+  if (!transactionId) {
+    callStatus('Your participant ID is missing. Reopen your original link.');
+    return;
+  }
+  if (!$('phoneConsent').checked) return;
+
+  busy = true;
+  $('verifyButton').disabled = true;
+  callStatus('Looking for your call...');
+
+  try {
+    const data = await api('/verify-phone', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transaction_id: transactionId,
+        phone
+      })
+    });
+
+    if (data.status === 'verified') {
+      markVerified();
+      $('phone').value = '';
+    } else {
+      callStatus(
+        'No qualifying call was found for that number yet. Please try again shortly.'
+      );
+    }
+  } catch {
+    callStatus('Call matching is unavailable right now. Please try again.');
+  } finally {
+    busy = false;
+    $('verifyButton').disabled = false;
+  }
 });
-</script>
 
+function showFeedback(outcome) {
+  stage = 'feedback';
+  callOutcome = outcome;
+  $('callPanel').classList.add('hidden');
+  setProgress(75, 'Your experience');
+
+  if (outcome === 'connected') {
+    say('How clearly did the representative explain the debt options you discussed?');
+    showOptions([
+      'Very clearly',
+      'Somewhat clearly',
+      'Not clearly',
+      'Options were not discussed'
+    ].map(answer => [
+      answer,
+      () => {
+        answers.clarity = answer;
+        showOptions([]);
+        showFeedbackForm();
+      }
+    ]));
+  } else {
+    say('What happened when you tried to call?');
+    showOptions([
+      'No answer / busy',
+      'Left a voicemail',
+      'Call disconnected',
+      'I did not call'
+    ].map(answer => [
+      answer,
+      () => {
+        answers.connection = answer;
+        showOptions([]);
+        showFeedbackForm();
+      }
+    ]));
+  }
+}
+
+function showFeedbackForm() {
+  say('Thank you. You can add an optional comment before submitting.');
+  $('feedbackPanel').classList.remove('hidden');
+  scrollPage();
+}
+
+$('submit').addEventListener('click', async () => {
+  if (busy || stage !== 'feedback') return;
+
+  if (!transactionId) {
+    $('submitStatus').textContent =
+      'Your participant ID is missing. Reopen your original link.';
+    return;
+  }
+
+  if (callOutcome === 'connected' && !verified) {
+    $('submitStatus').textContent =
+      'Your call needs to be verified before submitting.';
+    return;
+  }
+
+  busy = true;
+  $('submit').disabled = true;
+  $('submitStatus').textContent = 'Saving your feedback...';
+
+  if (!submissionId) submissionId = crypto.randomUUID();
+
+  try {
+    const saved = await api('/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transaction_id: transactionId,
+        submission_id: submissionId,
+        answers,
+        call_outcome: callOutcome,
+        comments: $('comments').value.trim()
+      })
+    });
+
+    if (saved.saved !== true || !saved.finish_url) {
+      throw new Error('Feedback was not confirmed');
+    }
+
+    const finishUrl = new URL(saved.finish_url);
+    if (
+      finishUrl.origin !== new URL(WORKER).origin ||
+      finishUrl.pathname !== '/finish'
+    ) {
+      throw new Error('Invalid finish URL');
+    }
+
+    stage = 'complete';
+    $('exitSurvey').classList.add('hidden');
+    $('feedbackPanel').classList.add('hidden');
+    setProgress(100, 'Feedback submitted');
+    say('Thank you. Your feedback was saved.');
+    showOptions([[
+      'Finish',
+      () => location.assign(finishUrl.href)
+    ]]);
+  } catch {
+    $('submitStatus').textContent =
+      'We could not confirm your feedback was saved. Please try again.';
+  } finally {
+    busy = false;
+    $('submit').disabled = false;
+  }
+});
+
+$('exitSurvey').addEventListener('click', () => {
+  if (stage === 'complete') return;
+  if (window.confirm('Are you sure you want to exit this survey? Your participation will not be marked as complete.')) {
+    if (!transactionId) {
+      window.alert('You may close this page. Your participant ID is missing, so we cannot redirect you to your survey provider.');
+      return;
+    }
+    screenOut();
+  }
+});
+
+$('checkStatus').addEventListener('click', checkStatus);
+$('continueCall').addEventListener('click', () => {
+  if (verified) showFeedback('connected');
+});
+$('failedCall').addEventListener('click', () => {
+  showFeedback('not_connected');
+});
+
+say('Let’s start with the debt you want to discuss. Choose the answer that best describes your situation.');
+showOptions([['Get started', showQuestion]]);
+</script>
 </body>
 </html>
-

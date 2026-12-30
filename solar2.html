@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore debt options</title>
+  <title>Explore solar options for your home</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -77,34 +77,34 @@
 
 <body>
 <main>
-  <p>Debt options survey</p>
-  <h1>Explore your debt options</h1>
-  <p>Answer eight short questions about your credit card debt or unsecured personal loans. If you meet the initial requirements, call a representative to discuss options that may be available to you.</p>
+  <p>☀️ Solar options</p>
+  <h1>Considering solar for your home?</h1>
+  <p>Answer four short questions to see whether you can speak with a solar representative about your home, available options, and estimated installation costs. Here is how the survey works:</p>
   <ol>
-    <li><strong>Answer eight questions</strong> about your debt, current payments, income, and ability to pay for services.</li>
-    <li><strong>If eligible, call toll-free 1 (844) 950-6935.</strong> Have your 5-digit ZIP code ready if the automated phone system asks. Stay on the line until a representative answers. Allow at least 5 minutes to discuss your situation. Entering a ZIP code alone does not complete the call.</li>
-    <li><strong>Return to this page after the call</strong> to check your call status, give brief feedback, and finish the survey.</li>
+    <li><strong>Answer four questions</strong> about your home, electricity bill, and interest in solar.</li>
+    <li><strong>If eligible, call the toll-free number (844) 213-5016.</strong> Have your 5-digit ZIP code ready. Enter it when the automated phone system asks, then stay on the line until a representative answers. Speak with the representative for at least 5 minutes about your solar questions and options. Entering the ZIP code alone does not complete the call step.</li>
+    <li><strong>Return to this page after the call</strong> to check your call status, answer a brief feedback question, and finish the survey.</li>
   </ol>
-  <p><strong>Keep this survey page open while you call.</strong> You can use a separate phone when viewing the survey on a computer.</p>
-  <p class="muted">This offer is for English-speaking callers with at least $10,000 in credit card debt or unsecured personal loans who are current with payments, have income, and can pay at least $250 per month. Federal debt, student loans, business debt, auto loans, taxes, Indian tribal loans, and payday loans are excluded. Eligibility, savings, and enrollment are not guaranteed.</p>
+  <p><strong>Keep this survey page open while you call.</strong> You can use your phone to dial the number even if the survey is open on a computer.</p>
+  <p class="muted">This is not a government or utility program. Suitability and savings are not guaranteed.</p>
 
   <p id="progressText" class="muted">Getting started</p>
   <progress id="progress" value="0" max="100"></progress>
 
-  <section id="surveyPage" class="card" aria-label="Debt questions">
+  <section id="surveyPage" class="card" aria-label="Solar questions">
     <h2 id="question" aria-live="polite"></h2>
     <div id="options"></div>
 
     <div id="callPanel" class="hidden">
-      <p>Call to discuss your eligible debt and possible options with a representative. Allow at least 5 minutes for the conversation.</p>
+      <p>Call to discuss your home's suitability, available solar options, and estimated costs with a solar representative. Plan to speak with them for at least 5 minutes.</p>
 
       <div class="notice">
         <strong>Before you call:</strong><br>
-        Have your 5-digit ZIP code ready if the automated phone system asks. Enter it using your phone's keypad, stay on the line until a representative answers, and allow at least 5 minutes to discuss your options. Entering a ZIP code without speaking to a representative does not complete this step. Return here after your call to check its status and give feedback.
+        Have your 5-digit ZIP code ready. When the automated phone system asks, enter it using your phone's keypad. Stay on the line to connect with a representative, then speak with them for at least 5 minutes. Entering your ZIP code without speaking with a representative does not complete this step. Return to this page after your call to check its status and give feedback.
       </div>
 
-      <a class="call" href="tel:+18449506935" id="callButton">
-        Call toll-free 1 (844) 950-6935
+      <a class="call" href="tel:+18442135016" id="callButton">
+        Call toll-free (844) 213-5016
       </a>
 
       <p class="muted">
@@ -158,7 +158,7 @@
 <script>
 'use strict';
 
-const WORKER = 'https://marketcall3.kayembakasongo.workers.dev';
+const WORKER = 'https://marketcall1.kayembakasongo.workers.dev';
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const transactionId = (
@@ -167,52 +167,32 @@ const transactionId = (
 
 const questions = [
   {
-    key: 'debt_type',
-    text: 'What type of debt would you like to discuss?',
-    choices: ['Credit card debt', 'Unsecured personal loans', 'Both', 'Another type of debt'],
-    passes: answer => answer !== 'Another type of debt'
-  },
-  {
-    key: 'eligible_debt_amount',
-    text: 'Do you have at least $10,000 in credit card debt or unsecured personal loans?',
-    choices: ['Yes, $10,000 or more', 'Less than $10,000', 'Not sure'],
-    passes: answer => answer === 'Yes, $10,000 or more'
-  },
-  {
-    key: 'excluded_debt',
-    text: 'Do you have federal debt, student loans, business debt, auto loans, tax debt, Indian tribal loans, or payday loans?',
-    choices: ['No, none of these', 'Yes', 'Not sure'],
-    passes: answer => answer === 'No, none of these'
-  },
-  {
-    key: 'current_payments',
-    text: 'Are you current with payments on the debt you want to discuss?',
-    choices: ['Yes', 'No', 'Not sure'],
-    passes: answer => answer === 'Yes'
-  },
-  {
-    key: 'monthly_payment',
-    text: 'Can you make a payment of at least $250 per month?',
-    choices: ['Yes', 'No', 'Not sure'],
-    passes: answer => answer === 'Yes'
-  },
-  {
-    key: 'income',
-    text: 'Are you employed or do you have another source of income to pay for services?',
+    key: 'homeowner',
+    text: 'Do you own a single-family home?',
     choices: ['Yes', 'No'],
     passes: answer => answer === 'Yes'
   },
   {
-    key: 'language',
-    text: 'Can you speak with the representative in English?',
-    choices: ['Yes', 'No'],
-    passes: answer => answer === 'Yes'
+    key: 'sunlight',
+    text: 'How much direct sunlight does your roof receive?',
+    choices: ['Sunlight for most of the day', 'Some shade', 'Not sure'],
+    passes: () => true
+  },
+  {
+    key: 'bill',
+    text: 'What is your average monthly electricity bill?',
+    choices: ['$100 or less', 'More than $100', 'Not sure'],
+    passes: answer => answer === 'More than $100'
   },
   {
     key: 'interest',
-    text: 'Would you like to speak with a representative about possible debt options?',
-    choices: ['Yes, I would', 'No'],
-    passes: answer => answer === 'Yes, I would'
+    text: 'Are you considering installing solar panels?',
+    choices: [
+      'Yes, I am considering solar',
+      'I am just gathering information',
+      'No'
+    ],
+    passes: answer => answer === 'Yes, I am considering solar'
   }
 ];
 
@@ -268,7 +248,7 @@ function showOptions(items) {
 
 function showQuestion() {
   stage = 'questions';
-  setProgress(Math.round(step * 45 / questions.length), `Question ${step + 1} of ${questions.length}`);
+  setProgress(step * 12, `Question ${step + 1} of 4`);
 
   const item = questions[step];
   say(item.text);
@@ -301,8 +281,8 @@ function callStatus(message) {
 
 function showCall() {
   stage = 'call';
-  setProgress(50, 'Debt options call');
-  say('Call to discuss your debt options');
+  setProgress(50, 'Solar call');
+  say('Would you like to speak with a solar representative?');
   showOptions([]);
   $('callPanel').classList.remove('hidden');
 
@@ -425,7 +405,7 @@ function showFeedback(outcome) {
   setProgress(75, 'Your experience');
 
   if (outcome === 'connected') {
-    say('How clearly did the representative explain the debt options you discussed?');
+    say('How clearly did the representative explain your solar options?');
     showOptions([
       'Very clearly',
       'Somewhat clearly',
@@ -546,7 +526,7 @@ $('failedCall').addEventListener('click', () => {
   showFeedback('not_connected');
 });
 
-say('Let’s start with the debt you want to discuss. Choose the answer that best describes your situation.');
+say('Let’s start with your home. Choose the answer that best describes your situation.');
 showOptions([['Get started', showQuestion]]);
 </script>
 </body>
